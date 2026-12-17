@@ -65,3 +65,48 @@ boton_tema.addEventListener("click", () => {
     document.documentElement.dataset.tema = tema;
     localStorage.setItem("tema", tema);
 });
+
+// Panel de experiencias: pestañas arriba, la web de la empresa en un tercio y el detalle debajo
+const panel_experiencias = document.getElementsByClassName("experiencias")[0];
+const pestanas = [...panel_experiencias.querySelectorAll(".pestanas button")];
+const detalles = [...panel_experiencias.querySelectorAll(".detalle")];
+const ANCHO_WEB = 1280; // la web se dibuja a tamaño de escritorio y se reduce para que quepa entera de ancho
+
+// Ajusta la web de la experiencia visible a su marco
+function encuadrarWeb() {
+    detalles.forEach((detalle) => {
+        if (detalle.hidden) return;
+        const pantalla = detalle.querySelector(".pantalla");
+        const web = pantalla.firstElementChild;
+        const escala = pantalla.clientWidth / ANCHO_WEB;
+        web.style.transform = `scale(${escala})`;
+        web.style.height = `${pantalla.clientHeight / escala}px`;
+    });
+}
+
+function mostrarExperiencia(clave) {
+    pestanas.forEach((pestana) => pestana.setAttribute("aria-selected", String(pestana.dataset.experiencia == clave)));
+    detalles.forEach((detalle) => {
+        detalle.hidden = detalle.dataset.experiencia != clave;
+        const web = detalle.querySelector("iframe");
+        if (!detalle.hidden && !web.getAttribute("src")) web.src = web.dataset.src; // solo se carga al verla
+    });
+    encuadrarWeb();
+}
+
+// Al pulsar una ficha (también su logo) se abre el panel en esa experiencia
+document.querySelectorAll(".ficha[data-experiencia]").forEach((ficha) => {
+    ficha.addEventListener("click", (evento) => {
+        evento.preventDefault();
+        panel_experiencias.showModal();
+        mostrarExperiencia(ficha.dataset.experiencia);
+    });
+});
+
+pestanas.forEach((pestana) => pestana.addEventListener("click", () => mostrarExperiencia(pestana.dataset.experiencia)));
+panel_experiencias.querySelector(".cerrar").addEventListener("click", () => panel_experiencias.close());
+// Clicar fuera del panel también lo cierra
+panel_experiencias.addEventListener("click", (evento) => {
+    if (evento.target == panel_experiencias) panel_experiencias.close();
+});
+new ResizeObserver(encuadrarWeb).observe(panel_experiencias);
