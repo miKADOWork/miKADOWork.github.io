@@ -522,6 +522,8 @@ footer{
 
 /* Título arriba, la web con el mayor espacio y el resto debajo */
 .detalle{
+    position: relative;
+    z-index: 0; /* por debajo de la ✕, para que el título no le quite los clics */
     display: grid;
     grid-template-rows: auto minmax(0, 1.4fr) minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
