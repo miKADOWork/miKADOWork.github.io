@@ -271,7 +271,7 @@ header{ position: relative; z-index: 150; } /* por encima de los tableros */
 
 /* Botón de modo: enseña la luna en claro y el sol en oscuro */
 .boton-tema{
-    padding: 9px;
+    padding: 8px;
     border-radius: 50%;
     background: var(--boton);
     color: var(--boton-texto);
@@ -279,7 +279,7 @@ header{ position: relative; z-index: 150; } /* por encima de los tableros */
     transition: 0.25s var(--curva);
 
     &:is(:hover, :focus-visible){ scale: 1.1; }
-    .icono{ width: 18px; }
+    .icono{ width: 20px; }
     :root[data-tema="oscuro"] & .luna, :root:not([data-tema="oscuro"]) & .sol{ display: none; }
 }
 
