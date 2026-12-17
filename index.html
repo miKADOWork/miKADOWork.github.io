@@ -1,372 +1,377 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Fernando Alaejos | CV</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Outfit:wght@600&display=swap" rel="stylesheet">
+    <!-- Recupera el modo elegido antes de pintar la página, para que no parpadee -->
+    <script>document.documentElement.dataset.tema = localStorage.getItem("tema") || "claro";</script>
 </head>
 <body>
+    <!-- Logos que se usan en varios sitios: se dibujan una vez y se llaman con <use> -->
+    <svg style="display: none">
+        <symbol id="logo-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+        <symbol id="logo-java" viewBox="0 0 24 24"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path class="linea" d="M17 11.6h.7a2.4 2.4 0 0 1 0 4.8H16M8.4 7.2c-1.2-1.5 1.2-2.7 0-4.2M12.6 7.2c-1.2-1.5 1.2-2.7 0-4.2"/></symbol>
+        <symbol id="logo-python" viewBox="0 0 24 24"><path d="M12 2C8.9 2 7.9 3.3 7.9 5v2.2h4.3v.8H5.6C3.3 8 2 9.7 2 12.1s1.2 4 3.2 4h1.6v-2.2c0-1.7 1.3-3 3-3h4.1c1.4 0 2.4-1 2.4-2.4V5c0-1.9-1.5-3-4.3-3z"/><circle class="hueco-relleno" cx="10.1" cy="4.7" r=".95"/><g transform="rotate(180 12 12)"><path d="M12 2C8.9 2 7.9 3.3 7.9 5v2.2h4.3v.8H5.6C3.3 8 2 9.7 2 12.1s1.2 4 3.2 4h1.6v-2.2c0-1.7 1.3-3 3-3h4.1c1.4 0 2.4-1 2.4-2.4V5c0-1.9-1.5-3-4.3-3z"/><circle class="hueco-relleno" cx="10.1" cy="4.7" r=".95"/></g></symbol>
+        <symbol id="logo-css" viewBox="0 0 24 24"><path d="M3.400 2h17.200l-1.600 17L12 22l-7-3z"/><path class="hueco" d="M8 7.200h8l-.8 8.400-3.200 1.200-3.200-1.200-.1-1.500M15.600 11.400H9"/></symbol>
+        <symbol id="logo-html" viewBox="0 0 24 24"><path d="M3.4 2h17.2l-1.6 17L12 22l-7-3z"/><path class="hueco" d="M15.8 7.2H8.4l.3 4.2h6.7l-.4 4.2-3 1.2-3-1.2-.1-1.4"/></symbol>
+        <symbol id="logo-candado" viewBox="0 0 24 24"><path class="linea" d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3"/><rect x="4" y="10.5" width="16" height="11" rx="3"/></symbol>
+        <symbol id="logo-commit" viewBox="0 0 24 24"><path class="linea" d="M1.5 12H8M16 12h6.5"/><circle class="linea" cx="12" cy="12" r="4"/></symbol>
+    </svg>
+
     <header>
         <section class="container-barra-lateral">
-            <!--Aqui pondremos la barra lateral que se desplegara al clicar el boton de lenguajes de programacion-->
+            <!-- Panel que se abre con el botón "Cosas sobre mí" -->
             <div class="barra-lateral">
-                <article class="banner-me">
-                    <div class="contenedor-imagen-user">
-                        <img src="./Imagenes/fotos-cv/foto-carnet.jpg" alt="si, soy yo con cara de sueño">
-                        <h2 id="cabezera-barra-lateral"> Hola,<br>soy Fernando.</h2>
-                        
-                    </div>
+                <div class="contenedor-imagen-user">
+                    <img src="./Imagenes/fotos-cv/foto-carnet.jpg" alt="Sí, soy yo con cara de sueño">
+                    <h2>Hola,<br>soy Fernando.</h2>
+                </div>
 
-                    <p>Encantado de mostrarte este proyecto y espero que te guste.<br>
-                        Un saludo para tí =)
-                    </p>
+                <p>Encantado de mostrarte este proyecto y espero que te guste. Un saludo para ti =)</p>
 
-                    <div class="contenedor-con-cabezera">
-                        <h3>Sobre mi:</h3>
-                        
-                        <p>Soy un graduado en Matemáticas (por la UAB)<br>
-                            y desarroyador Full-Stack.<br>
-                            También soy programador en Python y Java entre<br>
-                            otros lenguages.
-                        </p>
+                <div class="contenedor-con-cabecera sobre-mi" style="--borde: #9aa6bbbf">
+                    <h3>Sobre mí</h3>
 
-                        <p>Actualmente estoy estudiando un Master en la UOC<br>
-                            en Ciéncia de Datos.<br>
-                            Estoy encantado de poder mostrarte este proyecto<br>
-                            y de paso poder mostrarte mi CV. 
-                        </p>
-                    </div>
-                    
-                    <div class="contenedor-con-cabezera contenedor-con-cabezera-logos">
-                        <h3>Experiéncia</h3>
+                    <p>Soy un graduado en Matemáticas (por la UAB) y desarrollador Full-Stack. También soy programador en Python y Java, entre otros lenguajes.</p>
 
-                        <section class="trabajo tabajo-etra">
-                            <div class="container">
-                                <a href="http://www.grupoetra.com/">
-                                    <img src="./Imagenes/logos-empresas/randstad.png" alt="Ramstad">
-                                </a>
-                                <h2 class="desplega-texto" trabajo="etra-bonal">Etra Bonal</h2>
-                                <p class="tiempo-en-empresa">2 meses</p>
-                            </div>
-                            <div class="texto-desplegable">
-                                <p class="experiencia" trabajo="etra-bonal">
-                                    Incluir experiencia en etra bonal
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Est vitae doloribus deleniti nobis dignissimos harum porro facere praesentium, quo beatae, delectus distinctio consequatur aliquam sequi fugit, at ducimus assumenda temporibus.
-                                </p>
-                            </div>
-                        </section>
-                        
-                        <section class="trabajo tabajo-gli">
-                            <div class="container">
-                                <a href="https://gaminglabs.com/">
-                                    <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="Gamming Laboratories International">
-                                </a>
-                                <h2 class="desplega-texto" id="gli" trabajo="gli">GLI</h2>
-                                <p class="tiempo-en-empresa">8 meses</p>
-                            </div>
-                            
-                            <div class="texto-desplegable">
-                                <p class="experiencia" trabajo="gli">
-                                    Experiencia en gli
-                                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorum pariatur omnis unde sapiente ratione laudantium quo ipsa ducimus quae, ex quam beatae quidem cumque. Doloremque sint adipisci aspernatur doloribus voluptates!
-                                </p>
-                            </div>
-                        </section>
+                    <p>Actualmente estoy estudiando un Máster en la UOC en Ciencia de Datos. Estoy encantado de poder mostrarte este proyecto y de paso poder mostrarte mi CV.</p>
+                </div>
 
-                    </div>
+                <div class="contenedor-con-cabecera" style="--borde: #5eb0ffbf">
+                    <h3>Experiencia</h3>
 
-                    <div class="contenedor-con-cabezera contenedor-con-cabezera-logos">
-                        <h3>Estudios Reglados</h3>
+                    <section class="ficha trabajo">
+                        <a href="https://holisticds.com/">
+                            <img src="./Imagenes/logos-empresas/holistic.png" alt="Holistic Data Solutions">
+                        </a>
+                        <h2>Holistic Data Solutions</h2>
+                        <p>Consultor BI</p>
+                        <p class="periodo">ene. 2024 – dic. 2026 · 3 años</p>
+                    </section>
 
-                        <section class="trabajo universidad-uab">
-                            <div class="container">
-                                <a href="http://www.uab.cat/">
-                                    <img src="./Imagenes/logos-empresas/uab.jpg" alt="UAB">
-                                </a>
-                                <h2 class="desplega-texto" trabajo="uab">UAB</h2>
-                                <p class="tiempo-en-empresa">Grado en Matemáticas</p>
-                                <p class="tiempo-en-empresa">Finalizado</p>
-                            </div>
-                            <div class="texto-desplegable">
-                                <p class="experiencia" trabajo="etra-bonal">
-                                    Incluir experiencia UAB
-                                </p>
-                            </div>
-                        </section>
-                        
-                        <section class="trabajo universidad-uoc">
-                            <div class="container">
-                                <a href="https://uoc.edu/">
-                                    <img src="./Imagenes/logos-empresas/uoc.jpg" alt="UOC">
-                                </a>
-                                <h2 class="desplega-texto" trabajo="uoc">UOC</h2>
-                                <p class="tiempo-en-empresa">Master Ciéncia de Datos</p>
-                                <p class="tiempo-en-empresa">Cursando Actualmente</p>
-                            </div>
-                            
-                            <div class="texto-desplegable">
-                                <p class="experiencia" trabajo="uoc">
-                                    Experiencia en uoc raergae
-                                </p>
-                            </div>
+                    <section class="ficha trabajo">
+                        <a href="https://gaminglabs.com/">
+                            <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="Gaming Laboratories International">
+                        </a>
+                        <h2>GLI</h2>
+                        <p>Test Engineer</p>
+                        <p class="periodo">feb. 2023 – sept. 2023 · 8 meses</p>
+                    </section>
 
-                        </section>
-                    </div>
-                    
-                    <div class="contenedor-con-cabezera contenedor-con-cabezera-logos">
-                        <section class="trabajo lenguas-idiomas">
-                            <h3>Idiomas</h3>
-                            <div class="container">
-                                
-                                    <table>
-                                        <tr>
-                                            <td><img src="./Imagenes/flags/spain.jpg" alt="Idioma"></td>
-                                            <td><h2>Castellano:</h2></td>
-                                            <td>Nativo</td>
-                                        </tr>
-                                        <tr><td><img src="./Imagenes/flags/catalan.png" alt="Idioma"></td>
-                                            <td><h2>Catalán:</h2></td>
-                                            <td>Nativo</td>
-                                        </tr>
-                                        <tr>
-                                            <td><img src="./Imagenes/flags/uk.jpg" alt="Idioma"></td>
-                                            <td><h2>Inglés:</h2></td>
-                                            <td>B2</td>
-                                        </tr>
-                                    </table>
-                            </div>
-                        </section>
-                    </div>
+                    <section class="ficha trabajo">
+                        <a href="http://www.grupoetra.com/">
+                            <img src="./Imagenes/logos-empresas/randstad.png" alt="Randstad">
+                        </a>
+                        <h2>Etra Bonal</h2>
+                        <p>Auxiliar Administrativo</p>
+                        <p class="periodo">dic. 2022 – ene. 2023 · 2 meses</p>
+                    </section>
+                </div>
 
-                    <div class="contenedor-con-cabezera contenedor-con-cabezera">
-                        <h3>Soft Skills</h3>
+                <div class="contenedor-con-cabecera" style="--borde: #b59bffbf">
+                    <h3>Estudios Reglados</h3>
 
-                        <div class="contenedor-con-cabezera">
-                            <p>
-                                En este apartado he puesto una breve en la que, <br>
-                                clicando sobre ellas, podrás ver una explicación<br>
-                                mas amplia de como encajan conmigo.
-                            </p>
-                        
-                            <p>
-                                Paso a listar las que mejor encajan conmigo:<br>
-                            </p>
-    
-                            
-                        </div>
-                        
-                    </div>
+                    <section class="ficha trabajo">
+                        <a href="http://www.uab.cat/">
+                            <img src="./Imagenes/logos-empresas/uab.jpg" alt="UAB">
+                        </a>
+                        <h2>UAB</h2>
+                        <p>Grado en Matemáticas</p>
+                        <p>Finalizado</p>
+                    </section>
 
-                </article>
+                    <section class="ficha trabajo">
+                        <a href="https://uoc.edu/">
+                            <img src="./Imagenes/logos-empresas/uoc.jpg" alt="UOC">
+                        </a>
+                        <h2>UOC</h2>
+                        <p>Máster en Ciencia de Datos</p>
+                        <p>Cursando actualmente</p>
+                    </section>
+                </div>
+
+                <div class="contenedor-con-cabecera" style="--borde: #3dd2c4bf">
+                    <h3>Otra formación</h3>
+
+                    <section class="ficha trabajo">
+                        <a href="https://fundacionesplai.org/">
+                            <img src="./Imagenes/logos-empresas/esplai.png" alt="Fundación Esplai">
+                        </a>
+                        <h2>Fundación Esplai</h2>
+                        <p>Bootcamp de Programación Full-Stack</p>
+                        <p class="periodo">oct. 2023 – dic. 2023</p>
+                    </section>
+                </div>
+
+                <div class="contenedor-con-cabecera" style="--borde: #f2c46ebf">
+                    <h3>Certificaciones</h3>
+
+                    <section class="ficha trabajo">
+                        <a href="https://www.board.com/">
+                            <img src="./Imagenes/logos-empresas/board.png" alt="Board">
+                        </a>
+                        <h2>Board</h2>
+                        <p>Board Developer</p>
+                        <p>Level 200: Building a Planning Solution</p>
+                        <p class="periodo">jul. 2024</p>
+                    </section>
+
+                    <section class="ficha trabajo">
+                        <a href="https://learn.microsoft.com/credentials/">
+                            <img src="./Imagenes/logos-empresas/microsoft.png" alt="Microsoft">
+                        </a>
+                        <h2>Microsoft</h2>
+                        <p>Azure Data Fundamentals</p>
+                        <p>Security, Compliance, and Identity Fundamentals</p>
+                        <p class="periodo">sept. 2023</p>
+                    </section>
+                </div>
+
+                <div class="contenedor-con-cabecera" style="--borde: #62d68dbf">
+                    <h3>Idiomas</h3>
+
+                    <section class="ficha idioma">
+                        <img src="./Imagenes/flags/spain.jpg" alt="">
+                        <h2>Castellano</h2>
+                        <span>Nativo</span>
+                    </section>
+
+                    <section class="ficha idioma">
+                        <img src="./Imagenes/flags/catalan.png" alt="">
+                        <h2>Catalán</h2>
+                        <span>Nativo</span>
+                    </section>
+
+                    <section class="ficha idioma">
+                        <img src="./Imagenes/flags/uk.jpg" alt="">
+                        <h2>Inglés</h2>
+                        <span>B2</span>
+                    </section>
+                </div>
             </div>
 
             <div class="zona-cierre-barra-lateral"></div>
         </section>
 
-        <!--Barra de navegacion principal de la web-->
-        <div class="header-element-nav-bar nav-bar-principal">
-            <nav class="nav-header nav-principal">
-                <!-- Aqui link a Github-->
-                <article class="opcion-nav-principal opcion-logo">
-                    <a href="https://github.com/miKADOWork/">
-                        <h1>Fernando</h1><a>.gitHub</a>
-                    </a>
-                    <img src="./Imagenes/amazon-smile.png" alt="">
-                </article>
+        <!-- Fila de arriba: logo, ubicación y redes -->
+        <nav class="nav-principal">
+            <article class="opcion-logo">
+                <a href="https://github.com/miKADOWork/">
+                    <h1>Fernando</h1>
+                </a>
+                <a href="https://github.com/miKADOWork/">.github</a>
+                <img src="./Imagenes/amazon-smile.png" alt="">
+            </article>
 
-                <!-- Aqui la direccion de barcelona-->
-                <article class="opcion-nav-principal opcion-ubicacion">
-                    <img src="./Imagenes/pin-de-ubicacion.png" alt="localizacion" id="logo-ubicacion">
-                    <div class="container-direccion-entrega">
-                        <p>Vivo en Barcelona 08005</p>
-                        <h3>Poblenou - Metro L4</h3>
+            <div class="grupo-derecha">
+                <article class="opcion-ubicacion">
+                    <svg class="icono-ubicacion" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.3 7.5 12.5 7.5 12.5s7.5-7.2 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 4.7a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/></svg>
+                    <div>
+                        <p>Trabajar en</p>
+                        <p class="lugar">Barcelona o remoto</p>
                     </div>
                 </article>
-
-                <!-- Aqui la barra de buscar-->
-                <article class="opcion-nav-principal opcion-buscador">
-                    <select name = "" id = "" class = "selector-estudios">
-                        <option value="value1">Todos mis estudios</option>
-                        <option value="value1">Cursando Actualmente</option>
-                        <option value="value2">Reglados</option>
-                        <option value="value3">No Reglados</option>
-                    </select>
-                    <input type="text" class="texto-busqueda" placeholder="Buscar en mi CV">
-                    <button>
-                        <img id="buscar-icono" src="./Imagenes/search.png" alt="Buscar">
-                    </button>
-                </article>
-
-                <!-- Aqui iran los idiomas que hablo-->
-                <article class="opcion-nav-principal opcion-idiomas">
-                    <img src="./Imagenes/flags/spain.jpg" alt="Idioma"> <!--en esta imagen insertaremos una foto de la banderac orrespondiente-->
-                    <select name="" id="">
-                        <option value="value1">ESPAÑOL (Castellano)</option>
-                        <option value="value1">CATALAN (Catalán)</option>
-                        <option value="value2">ENGLISH (Inglés)</option>
-                    </select>
-                </article>
-
-                <!--Pondremos las skills entre hard y soft skills-->
-                <article class="opcion-nav-principal opcion-skills">
-                    <select name="Mis Aptitudes" id="">
-                        
-                    </select>
-                </article>
-
-                <!--Opciones de contactarme-->
-                <article class="opcion-nav-principal opcion-contactame">
-                    <div class="container contenedor-contacto">
-                        <p>Hola, identificate</p>
-                        <p>y contactame</p>
+                <div class="contenedor-links">
+                    <button class="boton-desplegable">Redes</button>
+                    <div class="desplegable">
+                        <a href="https://www.linkedin.com/in/fernandoalaejos/">
+                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/miKADOWork/">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-github"/></svg>
+                            GitHub
+                        </a>
                     </div>
-                    <div class="contenedor-links">
-                        <button class="boton-desplegable">Mis Redes</button>
-                        <div class="desplegable">
-                            <a href="www.gmail.com/login/">Gmail</a>
-                            <a href="https://www.linkedin.com/in/fernandoalaejos/">Linkedin</a>
-                            <a href="https://github.com/miKADOWork/">Github</a>
-                        </div>
-                    </div>
+                </div>
+            </div>
+        </nav>
 
-                </article>
-            </nav>
-            
-            <!--Segunda parte de la barra de navegacion-->
-            <nav class="nav-header nav-secundary">
-                <article class="">
-                    <div class="container"><img src="./Imagenes/3Lines.png" alt="" id="logo-todos-lenguajes">
-                        <button class="desplegador desplegador-barra-lateral">Cosas sobre mí:</button>
-                    </div>
-                    
-                </article>
-                
-                <article class="lenguage leng-Java">
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/java.jpg" alt="">
+        <!-- Fila de abajo: "Cosas sobre mí" y lenguajes -->
+        <nav class="nav-secundaria">
+            <div class="panel-sobre-mi">
+                <div class="container">
+                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path class="linea" d="M4 8.5h16M4 15.5h10"/></svg>
+                    <button class="desplegador-barra-lateral">Cosas sobre mí</button>
+                </div>
+            </div>
+
+            <div class="panel-lenguajes">
+                <article class="lenguaje" style="--color-lenguaje: #f0953f">
+                    <a class="container" href="https://dev.java/" target="_blank" rel="noopener">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-java"/></svg>
                         <p>Java</p>
-                    </div>
-                    
+                    </a>
                 </article>
 
-                <article class="lenguage leng-JavaScript"> 
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/js.jpg" alt="">
+                <article class="lenguaje" style="--color-lenguaje: #f7df1e">
+                    <a class="container" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path class="hueco" d="M10.1 8.2v6.1a2 2 0 0 1-4 0"/><path class="hueco" d="M17.9 9.7c-.5-1-1.3-1.5-2.5-1.5-1.4 0-2.4.7-2.4 1.9 0 2.6 5 1.4 5 4.1 0 1.3-1 2.1-2.6 2.1-1.3 0-2.3-.6-2.8-1.7"/></svg>
                         <p>JavaScript</p>
-                    </div>
+                    </a>
                 </article>
 
-                <article class="lenguage leng-C">
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/C.png" alt="">
+                <article class="lenguaje" style="--color-lenguaje: #7fb2e5">
+                    <a class="container" href="https://www.c-language.org/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 1.9a2.4 2.4 0 0 1 2.4 0l6.6 3.8A2.4 2.4 0 0 1 21 7.8v8.4a2.4 2.4 0 0 1-1.2 2.1l-6.6 3.8a2.4 2.4 0 0 1-2.4 0l-6.6-3.8A2.4 2.4 0 0 1 3 16.2V7.8a2.4 2.4 0 0 1 1.2-2.1z"/><path class="hueco" style="stroke-width:2.4" d="M15.5 9.6a4.2 4.2 0 1 0 0 4.8"/></svg>
                         <p>C</p>
-                    </div>
+                    </a>
                 </article>
 
-                <article class="lenguage leng-Python">
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/Python.png" alt="">
+                <article class="lenguaje" style="--color-lenguaje: #ffd34d">
+                    <a class="container" href="https://www.python.org/" target="_blank" rel="noopener">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-python"/></svg>
                         <p>Python</p>
-                    </div>
-                    
+                    </a>
                 </article>
 
-                <article class="lenguage leng-R">
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/rstudio.png" alt="">
+                <article class="lenguaje" style="--color-lenguaje: #75aadb">
+                    <a class="container" href="https://www.r-project.org/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.8 3.2C6.2 3.2 1.7 6.5 1.7 10.6s4.5 7.4 10.1 7.4 10.1-3.3 10.1-7.4-4.5-7.4-10.1-7.4zm1.2 2.7c4 0 6.9 1.8 6.9 4.4s-2.9 4.6-6.9 4.6-7.2-2-7.2-4.6 3.200-4.400 7.200-4.400z"/><path class="hueco" style="stroke-width:5" d="M10.6 20V8.8h4a2.7 2.7 0 0 1 0 5.4h-4M14 14.2l3.3 5.8"/><path class="linea" style="stroke-width:2.6" d="M10.6 20V8.8h4a2.7 2.7 0 0 1 0 5.4h-4M14 14.2l3.3 5.8"/></svg>
                         <p>R/RStudio</p>
-                    </div>
+                    </a>
                 </article>
 
-                <article class="lenguage leng-CSS">
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/CSS.png" alt="">
+                <article class="lenguaje" style="--color-lenguaje: #4aa8e8">
+                    <a class="container" href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-css"/></svg>
                         <p>CSS</p>
-                    </div>
+                    </a>
                 </article>
 
-                <article class="lenguage leng-TS">
-                    <div class="container">
-                        <img src="./Imagenes/Lenguajes-Programacion/TS.png" alt="">
+                <article class="lenguaje" style="--color-lenguaje: #4f9be8">
+                    <a class="container" href="https://www.typescriptlang.org/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path class="hueco" d="M5.700 8.200h5.400M8.400 8.200v8"/><path class="hueco" d="M17.9 9.7c-.5-1-1.3-1.5-2.5-1.5-1.4 0-2.4.7-2.4 1.9 0 2.6 5 1.4 5 4.1 0 1.3-1 2.1-2.6 2.1-1.3 0-2.3-.6-2.8-1.7"/></svg>
                         <p>TypeScript</p>
+                    </a>
+                </article>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="tableros" aria-label="Proyectos">
+            <div class="cabecera-proyectos">
+                <h2 class="titulo-proyectos">Proyectos</h2>
+                <button class="boton-tema" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro">
+                    <svg class="icono luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+                    <svg class="icono sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path class="linea" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+                </button>
+            </div>
+            <button class="move-btn previous" aria-label="Proyectos anteriores"></button>
+            <!-- El script los ordena por la fecha del último commit (datetime) y los reparte en tableros de 4 -->
+            <div class="tablero">
+                <article class="proyecto" style="--borde: #f2704e">
+                    <span class="logo-principal" role="img" aria-label="Lenguaje principal: HTML" title="HTML">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-html"/></svg>
+                    </span>
+                    <h2>Mi web github.io</h2>
+                    <p>Esta página: mi currículum con el estilo de la portada de Amazon.</p>
+                    <div class="pie-proyecto">
+                        <a href="https://github.com/miKADOWork/miKADOWork.github.io" target="_blank" rel="noopener" aria-label="Ver repositorio de Mi web github.io">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-github"/></svg>
+                            Ver repositorio
+                        </a>
+                        <time datetime="2026-12-17" title="Fecha del último commit">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
+                            17 dic. 2026
+                        </time>
                     </div>
                 </article>
-            </nav>
 
-            <nav class="nav-header nav-terciary">
-
-            </nav>
-        </div>
-        
-    </header>
-    <main>  
-        <section class="container news-container">
-                <button class="move-btn previous"></button>
-
-                <article class="container-main container-main-principal">
-                    <h3 class="cabezera-imagen-texto-main">
-                        TEST
-                    </h3>
-                    <p class="contenido-imagen-texto-main">
-                        TEST
-                    </p>
-                    <img src ="./Imagenes/fotos-cv/professional_image_num_1.jpg" class="bg-container-main-principal" alt="Business is very serious">
-                    
-                        
+                <article class="proyecto" style="--borde: #ffd34d">
+                    <span class="logo-principal" role="img" aria-label="Lenguaje principal: Python" title="Python">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-python"/></svg>
+                    </span>
+                    <h2>C-lingo</h2>
+                    <p>Gestor de proyectos y tareas con tablero kanban, API REST y usuarios.</p>
+                    <div class="pie-proyecto">
+                        <a href="mailto:alaejos.2@protonmail.com?subject=Solicitud%20de%20acceso%20a%20C-lingo&amp;body=Hola%2C%20Fernando%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20de%20C-lingo.%0D%0AMi%20usuario%20de%20GitHub%20es%3A%20" aria-label="Solicitar acceso a C-lingo" title="Repositorio privado: pídeme acceso por correo">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-candado"/></svg>
+                            Solicitar acceso
+                        </a>
+                        <time datetime="2026-12-16" title="Fecha del último commit">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
+                            16 dic. 2026
+                        </time>
+                    </div>
                 </article>
-            
-                <button class="move-btn next"></button>
-            
-        </section>
-        <section class="container banners-container"> <!--Aqui pondremos los contenedores-->
 
-        </section>
+                <article class="proyecto" style="--borde: #ffd34d">
+                    <span class="logo-principal" role="img" aria-label="Lenguaje principal: Python" title="Python">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-python"/></svg>
+                    </span>
+                    <h2>Tipología de los datos</h2>
+                    <p>Extracción y comparación de metadatos con la API de Wikimedia. Práctica en equipo del máster de la UOC.</p>
+                    <div class="pie-proyecto">
+                        <a href="mailto:alaejos.2@protonmail.com?subject=Solicitud%20de%20acceso%20a%20Tipolog%C3%ADa%20de%20los%20datos&amp;body=Hola%2C%20Fernando%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20de%20Tipolog%C3%ADa%20de%20los%20datos.%0D%0AMi%20usuario%20de%20GitHub%20es%3A%20" aria-label="Solicitar acceso a Tipología de los datos" title="Repositorio privado: pídeme acceso por correo">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-candado"/></svg>
+                            Solicitar acceso
+                        </a>
+                        <time datetime="2026-12-01" title="Fecha del último commit">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
+                            1 dic. 2026
+                        </time>
+                    </div>
+                </article>
 
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt voluptates totam ea adipisci accusantium dolor illo magnam, nulla eligendi veritatis inventore sit enim assumenda! Reprehenderit tempora unde ipsum expedita iure.
-        Aspernatur, quo? Voluptatum porro sequi quaerat ab nesciunt cum ratione vero ad nostrum pariatur nulla esse provident doloribus, unde repudiandae officia magni. Autem, aliquid? Illum sequi deserunt ab voluptatem vitae?
-        Aspernatur, magnam? Modi quod animi, quasi laboriosam officia unde corporis quia aliquid. Laudantium, delectus? Reiciendis, eius amet libero modi inventore exercitationem dolorem possimus? Praesentium sunt iure dolore libero aperiam? Ducimus.
-        Numquam exercitationem voluptatibus eligendi et animi unde, nisi ex culpa non veritatis? Obcaecati minus, a sint ipsum dicta, cum sed iste necessitatibus atque qui recusandae animi voluptates. Totam, voluptatem perspiciatis.
-        Officia, ipsum quam non sit animi, voluptas sapiente accusamus nemo dignissimos excepturi, veniam numquam. Autem repellat quae ut soluta eveniet omnis voluptatum laudantium rem fuga in sequi rerum, cum est?
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, asperiores dolor laudantium illo vero magni eligendi optio fugiat harum dolorum expedita itaque officia voluptatum? Et, nisi! Cupiditate sit totam aliquam!
-        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aut odio qui rem cumque nam sequi nulla aperiam magni nihil unde culpa perspiciatis a, maiores est et veritatis laborum nostrum aliquid!
-        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptas quidem labore quis sint modi? Temporibus quidem architecto possimus doloremque nemo! Tenetur expedita delectus quod assumenda labore ex omnis quidem optio.
-        Laudantium, consectetur! At, inventore amet. Neque incidunt doloremque dolore minima, fugiat dolorem laboriosam, optio blanditiis harum vitae dolores ipsam, totam et nihil voluptate dicta? Facilis velit pariatur sit neque expedita!
-        Ut delectus fugit reiciendis, a magnam iste earum ipsa dolores voluptates explicabo ipsum enim unde, sapiente cumque soluta quisquam non eligendi, porro blanditiis quis iusto accusantium. Inventore facere sint molestiae!
-        Debitis voluptatibus asperiores, autem nobis nihil magnam ad sed nisi quasi labore nam, ab nesciunt placeat magni. Quasi, alias maiores. Sed dolores, fuga tempore quam non est quia quos vero!
-        Magni odit nam accusamus illo magnam, iure cumque tenetur dicta a itaque ex totam et atque culpa sequi eos. Incidunt maxime molestiae exercitationem, odio unde in. Reiciendis ut explicabo neque.
-        Modi aspernatur hic odit sapiente magnam, cupiditate et repellendus? Vel, vero? Nostrum, a reiciendis qui magni dolorum praesentium at dignissimos laborum, repellat perferendis, iste ex. Sapiente fugit illum commodi porro.
-        Tempora suscipit possimus aperiam veritatis fugiat vel, sunt eligendi quo delectus et beatae eveniet corporis incidunt ducimus odit quae assumenda consequuntur officia, ad nam libero sint. Autem repudiandae aperiam quibusdam!
-        Culpa atque iusto possimus fugit sequi nostrum, quam dolorem itaque quos molestiae veritatis suscipit! Laudantium dolore quas perspiciatis ea ducimus libero et saepe consequuntur. Labore, quae. Soluta beatae adipisci sit.
-        Voluptatibus voluptatum obcaecati, autem dolor id doloremque? Et quas, atque vero delectus dolorum beatae. Vitae repellat perspiciatis nisi non dolorum reiciendis, eligendi distinctio odit explicabo. Quas obcaecati vero ratione atque.
-        Sequi quisquam eos sunt? Deserunt eveniet esse corporis id, rerum vero. Nam, assumenda accusantium. Ipsum numquam praesentium illo unde, quas sint beatae nihil nam dolorum neque, dolor corrupti itaque ratione?
-        Quasi, ut, eveniet doloribus quo molestias sit earum dicta odit tempore dignissimos totam. Pariatur accusamus illo, dolorem repellat expedita quidem earum beatae voluptatum voluptas incidunt quae, debitis qui vel harum?
-        Quaerat aliquid cumque nesciunt voluptate nulla dolores at illo, recusandae earum deserunt libero aspernatur sint corrupti fugiat odit? Maxime dolores nulla aspernatur at similique quam repellendus odit sit explicabo voluptate.
-        Alias eveniet quia illo odit aperiam similique suscipit voluptatem molestias labore enim minima totam ullam vitae quibusdam blanditiis cum, dolor reprehenderit sapiente. Autem nostrum distinctio in modi et iure repellat!
-        Cumque, officiis vel ad, dolorum possimus maiores vero ut fugit accusamus veritatis perferendis laborum expedita sequi iste blanditiis amet ipsam nihil recusandae ullam culpa impedit aliquid quaerat aspernatur modi. Est.
-        Quaerat praesentium voluptates iusto architecto dolorum labore alias vero placeat quod quae veritatis, adipisci asperiores maiores iure harum amet fugit temporibus itaque dolore a, tempora quidem ipsum. Similique, deserunt vel?
-        Eveniet, consequuntur iusto excepturi, accusantium earum dolorum, accusamus repellendus cumque modi provident impedit nisi. Doloremque, delectus temporibus. Veniam adipisci labore magni neque enim. Quasi sint aut optio magni nisi omnis.
-        Maxime quasi adipisci voluptate ducimus sunt quam asperiores provident alias nesciunt! Quos praesentium in nam, omnis iure optio vel culpa distinctio perferendis quam? Ea tempora nemo ex expedita eligendi placeat.
-        Quisquam molestiae, accusantium est rem repellendus natus velit impedit architecto dignissimos repudiandae enim ad iusto illo aliquid doloremque sequi excepturi sunt illum facilis? Temporibus, accusamus assumenda eveniet sed ullam sunt?
-        Et eveniet accusantium officia a, totam nam aliquam laudantium libero reprehenderit facilis eos. Velit iste culpa praesentium est laboriosam voluptatem sequi omnis inventore quasi cum eligendi sunt, sapiente atque nisi?
-        Mollitia earum dolores expedita vero fuga nisi, quasi, voluptatem dolore quas in perspiciatis. Sint, voluptatum, beatae aut placeat consectetur, deserunt fuga quibusdam facere suscipit culpa rerum alias impedit quos quae.
-        Amet odio provident culpa, cumque, vero accusantium dolorum nemo voluptatum saepe nisi aliquid facere ad aperiam error, veritatis unde. A tempora ducimus ex voluptatum quae nemo aspernatur itaque quidem quaerat!
-        Molestiae vitae quaerat, sed consectetur quo impedit est omnis similique dolores enim, ipsam reprehenderit quae itaque deserunt accusantium in vero quod voluptatum aut? Minimaeritatis voluptatibus dolores facere dicta, porro itaque, doloribus dolorum esse deserunt molestias eos?
-        Consequatur minus debitis dignissimos cum at ipsam et rerum omnis veritatis deleniti? Eaque fugiat consequuntur ullam nisi, fuga ex deserunt totam sit eligendi, officia nihil reiciendis. Numquam atque a ea!
-        Temporibus, debitis ratione voluptate ipsa, a laborum aut eum nulla alias beatae at rem odit fugit sint doloribus doloremque quas incidunt possimus facilis earum numquam? Eaquor quasi dolor omnis! Illo.
-        Mollitia saepe voluptates dolorum vitae architecto quis consequuntur corporis ut, modi, repudiandae voluptate obcaecati nesciunt! Necessitatibus, voluptatibus. Consequuntur, est culpa, nobis temporibus id rem repellat ipsum vitae ut similique enim!
-        Eveniet incidunt nisi non cumque nostrum officiis beatae illum quidem cupiditate tempora aliquid, odio harum dicta porro velit ipsam perspiciatis totam ipsum fuga deleniti, atque alias duimus itaque ab veniam veritatis explicabo.
-        Tenetur eveniet velit vitae excepturi exercitationem obcaecati, ea asperiores nulla doloremque illo consequuntur eos iusto recusandae officia ipsum quisquam totam vero, similique corrupti! Beatae laborum debitis alias autem iure quam?
-        Quidem quisquam unde deleniti! Ipsum blanditiis sed, laborum excepturi iste perspiciatis aliquam eaque minima veniam? Assumenda suscipit cum praesentium possimus minus nulla fuga ducimus totam voluptatum hic doloribus, incidunt facilis.
-        Dolores magni quod pariatur dolor commodi, hic voluptates, nobis consectetur ea itaque harum repellendus fuga eos doloremque molestiae. Vel neque quidem sunt delectus, et temporibus laboriosam obcaecati tempore laudantium est.
-        Consequatur nulla corrupti reiciendis beatae rerum ab laboriosam dicta accusantium doloribus fugiat? Praesentium est ipsam facere quam temporibus rerum, eaque mollitia sequi tempore explicabo quidem ipsa dicta sed molestias recusandae!
-        Veritatis, assumenda quia! Tempora, velit quaerat totam, ex ratione molestias, fugit excepturi cum mollitia doloremque quibusdam laborum quas dicta minima. Consequatur velit praesentium reiciendis fugit nobis. Cupiditate consectetur ipsa aliquid?
+                <article class="proyecto" style="--borde: #f0953f">
+                    <span class="logo-principal" role="img" aria-label="Lenguaje principal: Java" title="Java">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-java"/></svg>
+                    </span>
+                    <h2>SigmaGym</h2>
+                    <p>Aplicación de gimnasio en equipo: proyecto final del bootcamp.</p>
+                    <div class="pie-proyecto">
+                        <a href="https://github.com/miKADOWork/SigmaGym" target="_blank" rel="noopener" aria-label="Ver repositorio de SigmaGym">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-github"/></svg>
+                            Ver repositorio
+                        </a>
+                        <time datetime="2023-12-21" title="Fecha del último commit">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
+                            21 dic. 2023
+                        </time>
+                    </div>
+                </article>
+
+                <article class="proyecto" style="--borde: #f2704e">
+                    <span class="logo-principal" role="img" aria-label="Lenguaje principal: HTML" title="HTML">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-html"/></svg>
+                    </span>
+                    <h2>Prácticas de HTML</h2>
+                    <p>Páginas sencillas del bootcamp: tablas, formularios y clones.</p>
+                    <div class="pie-proyecto">
+                        <a href="https://github.com/miKADOWork/Practica-HTML" target="_blank" rel="noopener" aria-label="Ver repositorio de Prácticas de HTML">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-github"/></svg>
+                            Ver repositorio
+                        </a>
+                        <time datetime="2023-09-15" title="Fecha del último commit">
+                            <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
+                            15 sept. 2023
+                        </time>
+                    </div>
+                </article>
+            </div>
+            <button class="move-btn next" aria-label="Proyectos siguientes"></button>
+            <p class="posicion-tablero" aria-live="polite"></p>
+        </section>
     </main>
     <footer>
-
+        <p>
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path class="linea" d="M8 3v4M16 3v4M3.5 10h17M6 5h12a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V7.5A2.5 2.5 0 0 1 6 5z"/></svg>
+            Última actualización: 2026
+        </p>
+        <p>
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path class="linea" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM4 21a8 8 0 0 1 16 0"/></svg>
+            Fernando Alaejos
+        </p>
+        <p>
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path class="linea" d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5zM3.5 7.5l8.5 6 8.5-6"/></svg>
+            <a href="mailto:alaejos.2@protonmail.com">alaejos.2@protonmail.com</a>
+        </p>
     </footer>
     <script src="./src/js/main.js"></script>
 </body>
