@@ -65,11 +65,11 @@ boton_tema.addEventListener("click", () => {
     localStorage.setItem("tema", tema);
 });
 
-// Panel de experiencias: pestañas arriba, la web de la empresa en un tercio y el detalle debajo
+// Panel de experiencias: se abre a la derecha de la barra lateral, con el título, la web de la empresa y el detalle
 const panel_experiencias = document.getElementsByClassName("experiencias")[0] as HTMLDialogElement;
-const pestanas = [...panel_experiencias.querySelectorAll(".pestanas button")] as HTMLButtonElement[];
+const fichas_experiencia = [...document.querySelectorAll(".ficha[data-experiencia]")] as HTMLElement[];
 const detalles = [...panel_experiencias.querySelectorAll(".detalle")] as HTMLElement[];
-const ANCHO_WEB = 1280; // la web se dibuja a tamaño de escritorio y se reduce para que quepa entera de ancho
+const ANCHO_WEB = 1280; // ancho mínimo al que se dibuja la web; si el marco es más estrecho, se reduce para que quepa entera
 
 // Ajusta la web de la experiencia visible a su marco
 function encuadrarWeb() {
@@ -77,35 +77,41 @@ function encuadrarWeb() {
         if (detalle.hidden) return;
         const pantalla = detalle.querySelector(".pantalla") as HTMLElement;
         const web = pantalla.firstElementChild as HTMLIFrameElement;
-        const escala = pantalla.clientWidth / ANCHO_WEB;
-        web.style.transform = `scale(${escala})`;
+        const ancho = Math.max(ANCHO_WEB, pantalla.clientWidth);
+        const escala = pantalla.clientWidth / ancho;
+        web.style.width = `${ancho}px`;
         web.style.height = `${pantalla.clientHeight / escala}px`;
+        web.style.transform = `scale(${escala})`;
     });
 }
 
 function mostrarExperiencia(clave: string) {
-    pestanas.forEach((pestana) => pestana.setAttribute("aria-selected", String(pestana.dataset.experiencia == clave)));
+    fichas_experiencia.forEach((ficha) => ficha.classList.toggle("activa", ficha.dataset.experiencia == clave));
     detalles.forEach((detalle) => {
         detalle.hidden = detalle.dataset.experiencia != clave;
         const web = detalle.querySelector("iframe") as HTMLIFrameElement;
         if (!detalle.hidden && !web.getAttribute("src")) web.src = web.dataset.src!; // solo se carga al verla
     });
+    panel_experiencias.show();
     encuadrarWeb();
 }
 
-// Al pulsar una ficha (también su logo) se abre el panel en esa experiencia
-document.querySelectorAll<HTMLElement>(".ficha[data-experiencia]").forEach((ficha) => {
+function cerrarExperiencia() {
+    panel_experiencias.close();
+    fichas_experiencia.forEach((ficha) => ficha.classList.remove("activa"));
+}
+
+// Al pulsar una ficha (también su logo) se abre el panel; las demás fichas siguen a mano para cambiar
+fichas_experiencia.forEach((ficha) => {
     ficha.addEventListener("click", (evento) => {
         evento.preventDefault();
-        panel_experiencias.showModal();
         mostrarExperiencia(ficha.dataset.experiencia!);
     });
 });
 
-pestanas.forEach((pestana) => pestana.addEventListener("click", () => mostrarExperiencia(pestana.dataset.experiencia!)));
-panel_experiencias.querySelector(".cerrar")!.addEventListener("click", () => panel_experiencias.close());
-// Clicar fuera del panel también lo cierra
-panel_experiencias.addEventListener("click", (evento) => {
-    if (evento.target == panel_experiencias) panel_experiencias.close();
+panel_experiencias.querySelector(".cerrar")!.addEventListener("click", cerrarExperiencia);
+zona_cierre_barra.addEventListener("click", cerrarExperiencia);
+document.addEventListener("keydown", (evento) => {
+    if (evento.key == "Escape" && panel_experiencias.open) cerrarExperiencia();
 });
 new ResizeObserver(encuadrarWeb).observe(panel_experiencias);

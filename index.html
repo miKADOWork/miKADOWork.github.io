@@ -157,6 +157,94 @@
             </div>
 
             <div class="zona-cierre-barra-lateral"></div>
+
+            <!-- Detalle de cada experiencia: se abre a la derecha de la barra al pulsar una ficha -->
+            <dialog class="experiencias" aria-label="Detalle de la experiencia">
+                <button class="cerrar" aria-label="Cerrar el detalle" title="Cerrar">✕</button>
+                <article class="detalle" data-experiencia="holistic" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/holistic.png" alt="">
+                        <h3>Consultor BI <span>· Holistic Data Solutions</span></h3>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">holisticds.com</span>
+                            <a href="https://holisticds.com/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla">
+                            <iframe data-src="https://holisticds.com/" title="Web de Holistic Data Solutions" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Jornada</dt><dd>Completa</dd></div>
+                            <div><dt>Lugar</dt><dd>Barcelona · Híbrido</dd></div>
+                            <div><dt>Periodo</dt><dd>ene. 2024 – dic. 2026 · 3 años</dd></div>
+                        </dl>
+                        <h4>Aptitudes</h4>
+                        <ul class="aptitudes"><li>SQL</li><li>Inteligencia empresarial</li><li>Consultoría para pequeñas empresas</li><li>Consultoría</li><li>Programación</li></ul>
+                    </div>
+                </article>
+                <article class="detalle" data-experiencia="gli" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="">
+                        <h3>Test Engineer <span>· GLI</span></h3>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">gaminglabs.com</span>
+                            <a href="https://gaminglabs.com/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla">
+                            <iframe data-src="https://gaminglabs.com/" title="Web de GLI" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Jornada</dt><dd>Completa</dd></div>
+                            <div><dt>Lugar</dt><dd>Barcelona · Híbrido</dd></div>
+                            <div><dt>Periodo</dt><dd>feb. 2023 – sept. 2023 · 8 meses</dd></div>
+                        </dl>
+                        <h4>Tareas</h4>
+                        <ul class="tareas">
+                            <li>Testeo funcional de hardware y software de juegos de azar en varios proyectos.</li>
+                            <li>Informes para los reguladores con Microsoft Office 365, con macros en Excel.</li>
+                            <li>Gestión de las incidencias con el cliente en Jira y de las propias con tickets de ServiceNow.</li>
+                            <li>Pruebas a las máquinas físicas con software propio, sobre todo en Python.</li>
+                            <li>Organización de los proyectos en Trello, con proactividad y cumpliendo los plazos.</li>
+                        </ul>
+                        <h4>Aptitudes</h4>
+                        <ul class="aptitudes"><li>Pruebas</li><li>Estadística</li><li>Matemáticas</li></ul>
+                    </div>
+                </article>
+                <article class="detalle" data-experiencia="etra" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/randstad.png" alt="">
+                        <h3>Auxiliar Administrativo <span>· Etra Bonal</span></h3>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">grupoetra.com</span>
+                            <a href="https://www.grupoetra.com/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla">
+                            <iframe data-src="https://www.grupoetra.com/" title="Web de Etra Bonal" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Jornada</dt><dd>Parcial</dd></div>
+                            <div><dt>Lugar</dt><dd>Barcelona</dd></div>
+                            <div><dt>Periodo</dt><dd>dic. 2022 – ene. 2023 · 2 meses</dd></div>
+                        </dl>
+                        <h4>Aptitudes</h4>
+                        <ul class="aptitudes"><li>Estadística</li></ul>
+                    </div>
+                </article>
+            </dialog>
         </section>
 
         <!-- Fila de arriba: logo, ubicación y redes -->
@@ -413,101 +501,6 @@
             <a href="mailto:alaejos.2@protonmail.com">alaejos.2@protonmail.com</a>
         </p>
     </footer>
-    <!-- Detalle de cada experiencia: se abre al pulsar una ficha de "Experiencia" -->
-    <dialog class="experiencias" aria-label="Experiencia">
-        <header>
-            <h2>Experiencia</h2>
-            <button class="cerrar" aria-label="Cerrar">✕</button>
-        </header>
-        <nav class="pestanas" role="tablist">
-            <button role="tab" data-experiencia="holistic" aria-selected="false" aria-label="Holistic Data Solutions" title="Holistic Data Solutions">
-                <img src="./Imagenes/logos-empresas/holistic.png" alt="">
-                <span><strong>Holistic Data Solutions</strong><small>Consultor BI</small></span>
-            </button>
-            <button role="tab" data-experiencia="gli" aria-selected="false" aria-label="GLI" title="GLI">
-                <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="">
-                <span><strong>GLI</strong><small>Test Engineer</small></span>
-            </button>
-            <button role="tab" data-experiencia="etra" aria-selected="false" aria-label="Etra Bonal" title="Etra Bonal">
-                <img src="./Imagenes/logos-empresas/randstad.png" alt="">
-                <span><strong>Etra Bonal</strong><small>Auxiliar Administrativo</small></span>
-            </button>
-        </nav>
-            <article class="detalle" data-experiencia="holistic" role="tabpanel" hidden>
-                <div class="marco">
-                    <div class="barra-navegador">
-                        <span class="puntos" aria-hidden="true"></span>
-                        <span class="url">holisticds.com</span>
-                        <a href="https://holisticds.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                    </div>
-                    <div class="pantalla">
-                        <iframe data-src="https://holisticds.com/" title="Web de Holistic Data Solutions" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                    </div>
-                </div>
-                <div class="info">
-                    <h3>Consultor BI <span>· Holistic Data Solutions</span></h3>
-                    <dl>
-                        <div><dt>Jornada</dt><dd>Completa</dd></div>
-                        <div><dt>Lugar</dt><dd>Barcelona · Híbrido</dd></div>
-                        <div><dt>Periodo</dt><dd>ene. 2024 – dic. 2026 · 3 años</dd></div>
-                    </dl>
-                    <h4>Aptitudes</h4>
-                    <ul class="aptitudes"><li>SQL</li><li>Inteligencia empresarial</li><li>Consultoría para pequeñas empresas</li><li>Consultoría</li><li>Programación</li></ul>
-                </div>
-            </article>
-            <article class="detalle" data-experiencia="gli" role="tabpanel" hidden>
-                <div class="marco">
-                    <div class="barra-navegador">
-                        <span class="puntos" aria-hidden="true"></span>
-                        <span class="url">gaminglabs.com</span>
-                        <a href="https://gaminglabs.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                    </div>
-                    <div class="pantalla">
-                        <iframe data-src="https://gaminglabs.com/" title="Web de GLI" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                    </div>
-                </div>
-                <div class="info">
-                    <h3>Test Engineer <span>· GLI</span></h3>
-                    <dl>
-                        <div><dt>Jornada</dt><dd>Completa</dd></div>
-                        <div><dt>Lugar</dt><dd>Barcelona · Híbrido</dd></div>
-                        <div><dt>Periodo</dt><dd>feb. 2023 – sept. 2023 · 8 meses</dd></div>
-                    </dl>
-                    <h4>Tareas</h4>
-                    <ul class="tareas">
-                        <li>Testeo funcional de hardware y software de juegos de azar en varios proyectos.</li>
-                        <li>Informes para los reguladores con Microsoft Office 365, con macros en Excel.</li>
-                        <li>Gestión de las incidencias con el cliente en Jira y de las propias con tickets de ServiceNow.</li>
-                        <li>Pruebas a las máquinas físicas con software propio, sobre todo en Python.</li>
-                        <li>Organización de los proyectos en Trello, con proactividad y cumpliendo los plazos.</li>
-                    </ul>
-                    <h4>Aptitudes</h4>
-                    <ul class="aptitudes"><li>Pruebas</li><li>Estadística</li><li>Matemáticas</li></ul>
-                </div>
-            </article>
-            <article class="detalle" data-experiencia="etra" role="tabpanel" hidden>
-                <div class="marco">
-                    <div class="barra-navegador">
-                        <span class="puntos" aria-hidden="true"></span>
-                        <span class="url">grupoetra.com</span>
-                        <a href="https://www.grupoetra.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                    </div>
-                    <div class="pantalla">
-                        <iframe data-src="https://www.grupoetra.com/" title="Web de Etra Bonal" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                    </div>
-                </div>
-                <div class="info">
-                    <h3>Auxiliar Administrativo <span>· Etra Bonal</span></h3>
-                    <dl>
-                        <div><dt>Jornada</dt><dd>Parcial</dd></div>
-                        <div><dt>Lugar</dt><dd>Barcelona</dd></div>
-                        <div><dt>Periodo</dt><dd>dic. 2022 – ene. 2023 · 2 meses</dd></div>
-                    </dl>
-                    <h4>Aptitudes</h4>
-                    <ul class="aptitudes"><li>Estadística</li></ul>
-                </div>
-            </article>
-    </dialog>
     <script src="./src/js/main.js"></script>
 </body>
 </html>
