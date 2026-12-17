@@ -210,7 +210,7 @@ header{ position: relative; z-index: 150; } /* por encima de los tableros */
     }
 }
 
-.ficha[data-experiencia]{ cursor: pointer; }
+.ficha[data-detalle]{ cursor: pointer; }
 
 /* Interior de los idiomas: bandera, nombre y nivel */
 .idioma{
@@ -483,13 +483,12 @@ footer{
 
 /* ---------- Animaciones y barras de desplazamiento ---------- */
 /* ---------- Panel de experiencias ---------- */
-/* Ocupa todo el espacio a la derecha de la barra lateral */
+/* Al abrirse, la barra lateral se ensancha: el detalle es su parte derecha, en el mismo bloque */
 .experiencias{
     --azul: #5eb0ff;
-    --desde: translateX(-16px);
     position: fixed;
     z-index: 3; /* por encima de la barra, que en el móvil queda debajo */
-    inset: 10px 10px 10px calc(min(330px, 100% - 20px) + 22px);
+    inset: 10px 10px 10px calc(min(330px, 100% - 20px) + 10px);
     box-sizing: border-box;
     width: auto;
     height: auto;
@@ -497,29 +496,35 @@ footer{
     max-height: none;
     margin: 0;
     padding: 24px 28px 26px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 18px;
-    background: rgba(16, 25, 45, 0.86);
+    border: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.14); /* separación fina con la columna de la barra */
+    border-radius: 0 18px 18px 0;
+    background: rgba(44, 58, 86, 0.8); /* algo más claro que la barra, para distinguir las dos partes */
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+    box-shadow: 16px 16px 48px rgba(0, 0, 0, 0.3);
     color: var(--tinta-suave);
     font-size: 14px;
     line-height: 1.55;
 
-    &[open]{ display: grid; animation: entrar 0.25s var(--curva); }
+    &[open]{ display: grid; grid-template-columns: minmax(0, 1fr); animation: entrar 0.25s var(--curva); }
+    --desde: translateX(-24px);
 
     .cerrar{ position: absolute; top: 18px; right: 18px; z-index: 1; width: 34px; height: 34px; border-radius: 50%; font-size: 14px; transition: 0.2s; }
     .cerrar:is(:hover, :focus-visible){ background: rgba(255, 255, 255, 0.12); color: white; }
 }
 
+/* Con el detalle abierto, la barra pierde las esquinas derechas y se une a él */
+.container-barra-lateral:has(.experiencias[open]) .barra-lateral{ border-radius: 18px 0 0 18px; }
+
 /* La ficha cuyo detalle se ve queda marcada en la barra */
-.ficha.activa{ background: rgba(94, 176, 255, 0.13); box-shadow: inset 4px 0 var(--borde), inset -2px 0 var(--borde); }
+.ficha.activa{ background: rgba(255, 255, 255, 0.1); box-shadow: inset 4px 0 var(--borde), inset -2px 0 var(--borde); }
 
 /* Título arriba, la web con el mayor espacio y el resto debajo */
 .detalle{
     display: grid;
     grid-template-rows: auto minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     min-height: 0;
     animation: entrar 0.25s;
@@ -531,11 +536,25 @@ footer{
     display: flex;
     align-items: center;
     gap: 14px;
-    padding-right: 48px;
+    padding-right: 52px;
 
     img{ box-sizing: border-box; width: 44px; height: 44px; padding: 4px; border-radius: 11px; background: white; object-fit: contain; }
     h3{ color: white; font: 600 clamp(22px, 1.9vi, 34px) / 1.2 Outfit, sans-serif; white-space: normal; }
     h3 span{ color: var(--tinta-tenue); font-weight: 400; }
+}
+
+/* Sección de la ficha (Experiencia, Estudios...), arriba a la derecha y con su color */
+.etiqueta-seccion{
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--seccion) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--seccion) 55%, transparent);
+    color: var(--seccion);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 /* Marco de navegador alrededor de la web */
@@ -571,6 +590,21 @@ footer{
     iframe{ position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
 }
 
+/* Webs que no dejan mostrarse dentro de otra: su logo y un enlace */
+.pantalla.sin-web{
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    background: radial-gradient(circle at 50% 40%, #1f2c44, #0b1220);
+    text-align: center;
+
+    img{ box-sizing: border-box; width: 88px; height: 88px; padding: 10px; border-radius: 20px; background: white; object-fit: contain; }
+    p{ color: var(--tinta-suave); font-size: 13px; white-space: normal; }
+    a{ padding: 7px 16px; border-radius: 10px; background: var(--tinta); color: #151d29; font-size: 13px; font-weight: 600; transition: 0.2s; }
+    a:is(:hover, :focus-visible){ background: white; }
+}
+
 /* Resto: datos, tareas y aptitudes */
 .info{
     overflow-y: auto;
@@ -590,7 +624,7 @@ footer{
     list-style: none;
 
     li{ position: relative; padding-left: 20px; }
-    li::before{ content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 2px; background: var(--azul); }
+    li::before{ content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 2px; background: var(--seccion, var(--azul)); }
 }
 
 .aptitudes{
@@ -606,8 +640,12 @@ footer{
 
 /* Sin sitio a la derecha de la barra: el panel la tapa y la ✕ vuelve a ella */
 @media (width <= 760px){
-    .experiencias{ inset: 10px; padding: 18px 16px 18px; }
+    .experiencias{ inset: 10px; padding: 18px 16px 18px; border: 0; border-radius: 18px; }
+    .container-barra-lateral:has(.experiencias[open]) .barra-lateral{ border-radius: 18px; }
     .detalle{ grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; }
+    .titulo-experiencia{ flex-wrap: wrap; row-gap: 8px; }
+    .titulo-experiencia h3{ flex: 1; font-size: 19px; }
+    .etiqueta-seccion{ margin-left: 58px; } /* debajo del título, alineada con su texto */
 }
 
 @keyframes entrar{

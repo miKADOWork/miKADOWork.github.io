@@ -65,16 +65,16 @@ boton_tema.addEventListener("click", () => {
     localStorage.setItem("tema", tema);
 });
 
-// Panel de experiencias: se abre a la derecha de la barra lateral, con el título, la web de la empresa y el detalle
-const panel_experiencias = document.getElementsByClassName("experiencias")[0] as HTMLDialogElement;
-const fichas_experiencia = [...document.querySelectorAll(".ficha[data-experiencia]")] as HTMLElement[];
-const detalles = [...panel_experiencias.querySelectorAll(".detalle")] as HTMLElement[];
+// Panel de detalle (experiencias, estudios y certificaciones): se abre a la derecha de la barra lateral, con el título, la web y el resto
+const panel_detalle = document.getElementsByClassName("experiencias")[0] as HTMLDialogElement;
+const fichas_detalle = [...document.querySelectorAll(".ficha[data-detalle]")] as HTMLElement[];
+const detalles = [...panel_detalle.querySelectorAll(".detalle")] as HTMLElement[];
 const ANCHO_WEB = 1280; // ancho mínimo al que se dibuja la web; si el marco es más estrecho, se reduce para que quepa entera
 
-// Ajusta la web de la experiencia visible a su marco
+// Ajusta la web del detalle visible a su marco
 function encuadrarWeb() {
     detalles.forEach((detalle) => {
-        if (detalle.hidden) return;
+        if (detalle.hidden || !detalle.querySelector("iframe")) return;
         const pantalla = detalle.querySelector(".pantalla") as HTMLElement;
         const web = pantalla.firstElementChild as HTMLIFrameElement;
         const ancho = Math.max(ANCHO_WEB, pantalla.clientWidth);
@@ -85,33 +85,33 @@ function encuadrarWeb() {
     });
 }
 
-function mostrarExperiencia(clave: string) {
-    fichas_experiencia.forEach((ficha) => ficha.classList.toggle("activa", ficha.dataset.experiencia == clave));
+function mostrarDetalle(clave: string) {
+    fichas_detalle.forEach((ficha) => ficha.classList.toggle("activa", ficha.dataset.detalle == clave));
     detalles.forEach((detalle) => {
-        detalle.hidden = detalle.dataset.experiencia != clave;
-        const web = detalle.querySelector("iframe") as HTMLIFrameElement;
-        if (!detalle.hidden && !web.getAttribute("src")) web.src = web.dataset.src!; // solo se carga al verla
+        detalle.hidden = detalle.dataset.detalle != clave;
+        const web = detalle.querySelector("iframe");
+        if (web && !detalle.hidden && !web.getAttribute("src")) web.src = web.dataset.src!; // solo se carga al verla
     });
-    panel_experiencias.show();
+    panel_detalle.show();
     encuadrarWeb();
 }
 
-function cerrarExperiencia() {
-    panel_experiencias.close();
-    fichas_experiencia.forEach((ficha) => ficha.classList.remove("activa"));
+function cerrarDetalle() {
+    panel_detalle.close();
+    fichas_detalle.forEach((ficha) => ficha.classList.remove("activa"));
 }
 
 // Al pulsar una ficha (también su logo) se abre el panel; las demás fichas siguen a mano para cambiar
-fichas_experiencia.forEach((ficha) => {
+fichas_detalle.forEach((ficha) => {
     ficha.addEventListener("click", (evento) => {
         evento.preventDefault();
-        mostrarExperiencia(ficha.dataset.experiencia!);
+        mostrarDetalle(ficha.dataset.detalle!);
     });
 });
 
-panel_experiencias.querySelector(".cerrar")!.addEventListener("click", cerrarExperiencia);
-zona_cierre_barra.addEventListener("click", cerrarExperiencia);
+panel_detalle.querySelector(".cerrar")!.addEventListener("click", cerrarDetalle);
+zona_cierre_barra.addEventListener("click", cerrarDetalle);
 document.addEventListener("keydown", (evento) => {
-    if (evento.key == "Escape" && panel_experiencias.open) cerrarExperiencia();
+    if (evento.key == "Escape" && panel_detalle.open) cerrarDetalle();
 });
-new ResizeObserver(encuadrarWeb).observe(panel_experiencias);
+new ResizeObserver(encuadrarWeb).observe(panel_detalle);

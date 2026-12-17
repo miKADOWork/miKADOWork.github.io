@@ -46,7 +46,7 @@
                 <div class="contenedor-con-cabecera" style="--borde: #5eb0ffbf">
                     <h3>Experiencia</h3>
 
-                    <section class="ficha trabajo" data-experiencia="holistic" title="Ver detalle">
+                    <section class="ficha trabajo" data-detalle="holistic" title="Ver detalle">
                         <a href="https://holisticds.com/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/holistic.png" alt="Holistic Data Solutions">
                         </a>
@@ -55,7 +55,7 @@
                         <p class="periodo">ene. 2024 – dic. 2026 · 3 años</p>
                     </section>
 
-                    <section class="ficha trabajo" data-experiencia="gli" title="Ver detalle">
+                    <section class="ficha trabajo" data-detalle="gli" title="Ver detalle">
                         <a href="https://gaminglabs.com/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="Gaming Laboratories International">
                         </a>
@@ -64,7 +64,7 @@
                         <p class="periodo">feb. 2023 – sept. 2023 · 8 meses</p>
                     </section>
 
-                    <section class="ficha trabajo" data-experiencia="etra" title="Ver detalle">
+                    <section class="ficha trabajo" data-detalle="etra" title="Ver detalle">
                         <a href="http://www.grupoetra.com/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/randstad.png" alt="Randstad">
                         </a>
@@ -77,7 +77,7 @@
                 <div class="contenedor-con-cabecera" style="--borde: #b59bffbf">
                     <h3>Estudios Reglados</h3>
 
-                    <section class="ficha trabajo">
+                    <section class="ficha trabajo" data-detalle="uab" title="Ver detalle">
                         <a href="http://www.uab.cat/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/uab.jpg" alt="UAB">
                         </a>
@@ -86,7 +86,7 @@
                         <p>Finalizado</p>
                     </section>
 
-                    <section class="ficha trabajo">
+                    <section class="ficha trabajo" data-detalle="uoc" title="Ver detalle">
                         <a href="https://uoc.edu/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/uoc.jpg" alt="UOC">
                         </a>
@@ -99,7 +99,7 @@
                 <div class="contenedor-con-cabecera" style="--borde: #3dd2c4bf">
                     <h3>Otra formación</h3>
 
-                    <section class="ficha trabajo">
+                    <section class="ficha trabajo" data-detalle="esplai" title="Ver detalle">
                         <a href="https://fundacionesplai.org/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/esplai.png" alt="Fundación Esplai">
                         </a>
@@ -112,7 +112,7 @@
                 <div class="contenedor-con-cabecera" style="--borde: #f2c46ebf">
                     <h3>Certificaciones</h3>
 
-                    <section class="ficha trabajo">
+                    <section class="ficha trabajo" data-detalle="board" title="Ver detalle">
                         <a href="https://www.board.com/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/board.png" alt="Board">
                         </a>
@@ -122,7 +122,7 @@
                         <p class="periodo">jul. 2024</p>
                     </section>
 
-                    <section class="ficha trabajo">
+                    <section class="ficha trabajo" data-detalle="microsoft" title="Ver detalle">
                         <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">
                             <img src="./Imagenes/logos-empresas/microsoft.png" alt="Microsoft">
                         </a>
@@ -158,13 +158,14 @@
 
             <div class="zona-cierre-barra-lateral"></div>
 
-            <!-- Detalle de cada experiencia: se abre a la derecha de la barra al pulsar una ficha -->
-            <dialog class="experiencias" aria-label="Detalle de la experiencia">
+            <!-- Detalle de cada experiencia, estudio o certificación: se abre a la derecha de la barra al pulsar su ficha -->
+            <dialog class="experiencias" aria-label="Detalle">
                 <button class="cerrar" aria-label="Cerrar el detalle" title="Cerrar">✕</button>
-                <article class="detalle" data-experiencia="holistic" hidden>
+                <article class="detalle" data-detalle="holistic" style="--seccion: #5eb0ff" hidden>
                     <header class="titulo-experiencia">
                         <img src="./Imagenes/logos-empresas/holistic.png" alt="">
                         <h3>Consultor BI <span>· Holistic Data Solutions</span></h3>
+                        <span class="etiqueta-seccion">Experiencia</span>
                     </header>
                     <div class="marco">
                         <div class="barra-navegador">
@@ -173,7 +174,7 @@
                             <a href="https://holisticds.com/" target="_blank" rel="noopener">Abrir web ↗</a>
                         </div>
                         <div class="pantalla">
-                            <iframe data-src="https://holisticds.com/" title="Web de Holistic Data Solutions" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                            <iframe data-src="https://holisticds.com/" title="Web de Holistic Data Solutions" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
                         </div>
                     </div>
                     <div class="info">
@@ -186,10 +187,11 @@
                         <ul class="aptitudes"><li>SQL</li><li>Inteligencia empresarial</li><li>Consultoría para pequeñas empresas</li><li>Consultoría</li><li>Programación</li></ul>
                     </div>
                 </article>
-                <article class="detalle" data-experiencia="gli" hidden>
+                <article class="detalle" data-detalle="gli" style="--seccion: #5eb0ff" hidden>
                     <header class="titulo-experiencia">
                         <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="">
                         <h3>Test Engineer <span>· GLI</span></h3>
+                        <span class="etiqueta-seccion">Experiencia</span>
                     </header>
                     <div class="marco">
                         <div class="barra-navegador">
@@ -198,7 +200,7 @@
                             <a href="https://gaminglabs.com/" target="_blank" rel="noopener">Abrir web ↗</a>
                         </div>
                         <div class="pantalla">
-                            <iframe data-src="https://gaminglabs.com/" title="Web de GLI" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                            <iframe data-src="https://gaminglabs.com/" title="Web de GLI" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
                         </div>
                     </div>
                     <div class="info">
@@ -219,10 +221,11 @@
                         <ul class="aptitudes"><li>Pruebas</li><li>Estadística</li><li>Matemáticas</li></ul>
                     </div>
                 </article>
-                <article class="detalle" data-experiencia="etra" hidden>
+                <article class="detalle" data-detalle="etra" style="--seccion: #5eb0ff" hidden>
                     <header class="titulo-experiencia">
                         <img src="./Imagenes/logos-empresas/randstad.png" alt="">
                         <h3>Auxiliar Administrativo <span>· Etra Bonal</span></h3>
+                        <span class="etiqueta-seccion">Experiencia</span>
                     </header>
                     <div class="marco">
                         <div class="barra-navegador">
@@ -231,7 +234,7 @@
                             <a href="https://www.grupoetra.com/" target="_blank" rel="noopener">Abrir web ↗</a>
                         </div>
                         <div class="pantalla">
-                            <iframe data-src="https://www.grupoetra.com/" title="Web de Etra Bonal" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                            <iframe data-src="https://www.grupoetra.com/" title="Web de Etra Bonal" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
                         </div>
                     </div>
                     <div class="info">
@@ -242,6 +245,169 @@
                         </dl>
                         <h4>Aptitudes</h4>
                         <ul class="aptitudes"><li>Estadística</li></ul>
+                    </div>
+                </article>
+                <article class="detalle" data-detalle="uab" style="--seccion: #b59bff" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/uab.jpg" alt="">
+                        <h3>Grado en Matemáticas <span>· UAB</span></h3>
+                        <span class="etiqueta-seccion">Estudios reglados</span>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">uab.cat</span>
+                            <a href="https://www.uab.cat/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla">
+                            <iframe data-src="https://www.uab.cat/" title="Web de UAB" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Estado</dt><dd>Finalizado</dd></div>
+                            <div><dt>Periodo</dt><dd>sept. 2014 – sept. 2022</dd></div>
+                            <div><dt>Mención</dt><dd>Matemática Fundamental</dd></div>
+                        </dl>
+                        <h4>Formación destacada</h4>
+                        <ul class="tareas">
+                            <li>Análisis de datos con R: forecasting y modelos de predicción.</li>
+                            <li>Uso de Python para gestionar datos.</li>
+                            <li>Pensamiento abstracto y razonamiento lógico.</li>
+                            <li>Mención en Matemática Fundamental, con Análisis y Teoría de Grupos, como se ve en el TFG.</li>
+                            <li>Trabajo en grupo y gestión de muchas asignaturas a la vez.</li>
+                        </ul>
+                        <h4>Aptitudes</h4>
+                        <ul class="aptitudes"><li>Resolución de problemas</li><li>Formación</li><li>Comunicación</li></ul>
+                    </div>
+                </article>
+                <article class="detalle" data-detalle="uoc" style="--seccion: #b59bff" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/uoc.jpg" alt="">
+                        <h3>Máster en Ciencia de Datos <span>· UOC</span></h3>
+                        <span class="etiqueta-seccion">Estudios reglados</span>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">uoc.edu</span>
+                            <a href="https://www.uoc.edu/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla sin-web">
+                            <img src="./Imagenes/logos-empresas/uoc.jpg" alt="">
+                            <p>Esta web no permite mostrarse dentro de otra página.</p>
+                            <a href="https://www.uoc.edu/" target="_blank" rel="noopener">Abrir uoc.edu ↗</a>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Estado</dt><dd>Cursando actualmente</dd></div>
+                            <div><dt>Inicio</dt><dd>feb. 2023</dd></div>
+                            <div><dt>Modalidad</dt><dd>A distancia</dd></div>
+                        </dl>
+                        <h4>Contenidos</h4>
+                        <ul class="tareas">
+                            <li>Creación y gestión de bases de datos, y su normalización.</li>
+                            <li>Uso de MS SQL Manager.</li>
+                            <li>ETL con Pentaho Data Integration (Spoon) para automatizar procesos y tratar archivos.</li>
+                            <li>Redes de comunicación.</li>
+                            <li>Python para la ciencia de datos.</li>
+                        </ul>
+                        <h4>Aptitudes</h4>
+                        <ul class="aptitudes"><li>ETL</li><li>Bases de datos</li><li>R</li><li>Python</li><li>Programación</li></ul>
+                    </div>
+                </article>
+                <article class="detalle" data-detalle="esplai" style="--seccion: #3dd2c4" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/esplai.png" alt="">
+                        <h3>Bootcamp de Programación Full-Stack <span>· Fundación Esplai</span></h3>
+                        <span class="etiqueta-seccion">Otra formación</span>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">fundacionesplai.org</span>
+                            <a href="https://fundacionesplai.org/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla">
+                            <iframe data-src="https://fundacionesplai.org/" title="Web de Fundación Esplai" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Periodo</dt><dd>oct. 2023 – dic. 2023</dd></div>
+                            <div><dt>Dedicación</dt><dd>5 horas al día, de lunes a viernes</dd></div>
+                        </dl>
+                        <h4>Contenidos</h4>
+                        <ul class="tareas">
+                            <li>Programación orientada a objetos con Java, para el back-end.</li>
+                            <li>CSS, Sass y Bootstrap para maquetar páginas.</li>
+                            <li>JavaScript y TypeScript para las funcionalidades.</li>
+                            <li>React.</li>
+                            <li>Metodologías ágiles, compañerismo, cuestiones de género y ecologismo.</li>
+                        </ul>
+                        <h4>Aptitudes</h4>
+                        <ul class="aptitudes"><li>Java</li><li>JavaScript</li><li>CSS</li><li>HTML</li></ul>
+                    </div>
+                </article>
+                <article class="detalle" data-detalle="board" style="--seccion: #f2c46e" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/board.png" alt="">
+                        <h3>Board Developer <span>· Board</span></h3>
+                        <span class="etiqueta-seccion">Certificaciones</span>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">board.com</span>
+                            <a href="https://www.board.com/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla sin-web">
+                            <img src="./Imagenes/logos-empresas/board.png" alt="">
+                            <p>Esta web no permite mostrarse dentro de otra página.</p>
+                            <a href="https://www.board.com/" target="_blank" rel="noopener">Abrir board.com ↗</a>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Fecha</dt><dd>jul. 2024</dd></div>
+                            <div><dt>Certificados</dt><dd>2</dd></div>
+                        </dl>
+                        <h4>Certificados</h4>
+                        <ul class="tareas">
+                            <li>Board Developer Certification Exam.</li>
+                            <li>Level 200: Building a Planning Solution in Board.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="detalle" data-detalle="microsoft" style="--seccion: #f2c46e" hidden>
+                    <header class="titulo-experiencia">
+                        <img src="./Imagenes/logos-empresas/microsoft.png" alt="">
+                        <h3>Microsoft Certified <span>· Microsoft</span></h3>
+                        <span class="etiqueta-seccion">Certificaciones</span>
+                    </header>
+                    <div class="marco">
+                        <div class="barra-navegador">
+                            <span class="puntos" aria-hidden="true"></span>
+                            <span class="url">learn.microsoft.com</span>
+                            <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">Abrir web ↗</a>
+                        </div>
+                        <div class="pantalla sin-web">
+                            <img src="./Imagenes/logos-empresas/microsoft.png" alt="">
+                            <p>Esta web no permite mostrarse dentro de otra página.</p>
+                            <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">Abrir learn.microsoft.com ↗</a>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <dl>
+                            <div><dt>Fecha</dt><dd>sept. 2023</dd></div>
+                            <div><dt>Certificados</dt><dd>2</dd></div>
+                        </dl>
+                        <h4>Certificados</h4>
+                        <ul class="tareas">
+                            <li>Microsoft Certified: Azure Data Fundamentals.</li>
+                            <li>Microsoft Certified: Security, Compliance, and Identity Fundamentals.</li>
+                        </ul>
                     </div>
                 </article>
             </dialog>
