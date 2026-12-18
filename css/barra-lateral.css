@@ -1,0 +1,121 @@
+/* =============================================================
+   BARRA LATERAL "Cosas sobre mí": secciones y fichas
+   Se abre con la clase .abierta en .container-barra-lateral (src/ts/barra-lateral.ts)
+   ============================================================= */
+
+/* ---------- Contenedor, fondo y barra ---------- */
+.container-barra-lateral, .zona-cierre-barra-lateral{ display: none; position: fixed; inset: 0; }
+.container-barra-lateral{ z-index: 2; } /* por encima del resto de la cabecera */
+.zona-cierre-barra-lateral{ background: rgba(3, 7, 15, 0.35); animation: entrar 0.2s; }
+
+.container-barra-lateral.abierta{
+    display: block;
+
+    .zona-cierre-barra-lateral, .barra-lateral{ display: block; }
+}
+
+.barra-lateral{
+    --desde: translateX(-16px);
+    --relleno-y: 28px; /* para los bordes de cristal de .desplazable */
+    --relleno-x: 28px;
+    --tono: rgba(16, 25, 45, 0.55);
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset: var(--hueco-panel) auto var(--hueco-panel) var(--hueco-panel);
+    box-sizing: border-box;
+    width: var(--ancho-barra);
+    padding: var(--relleno-y) var(--relleno-x);
+    border-radius: var(--radio-panel);
+    font-size: 13.5px;
+    line-height: 1.6;
+    background: var(--cristal-barra);
+    box-shadow: var(--sombra-panel);
+    animation: entrar 0.2s var(--curva);
+
+    p{ margin-top: 12px; white-space: normal; font-size: inherit; }
+    h2{ color: var(--tinta); font-size: 14px; }
+    h3{ color: white; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+    img{ object-fit: cover; }
+
+    /* La barra de desplazamiento solo aparece al pasar el ratón */
+    &::-webkit-scrollbar-track{ margin: 12px 0; }
+    &:not(:hover)::-webkit-scrollbar-thumb{ background-color: transparent; }
+}
+
+/* Con el detalle abierto, la barra pierde las esquinas derechas y se une a él */
+.container-barra-lateral:has(.panel-detalle[open]) .barra-lateral{ border-radius: var(--radio-panel) 0 0 var(--radio-panel); }
+
+/* ---------- Saludo ---------- */
+.contenedor-imagen-user{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    img{ width: 48px; height: 48px; border-radius: 50%; }
+    h2{ color: white; font-size: 17px; line-height: 1.35; }
+}
+
+/* ---------- Secciones ---------- */
+/* Cada sección tiene su color (--color-seccion, en el HTML): raya junto al título y bordes de sus fichas.
+   En "Sobre mí" la raya va a lo alto de toda la sección. */
+.contenedor-con-cabecera{
+    --borde: color-mix(in srgb, var(--color-seccion) 75%, transparent);
+    margin-top: 30px;
+}
+
+.contenedor-con-cabecera:not(.sobre-mi) h3, .sobre-mi{
+    margin-left: -10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--borde);
+}
+
+/* ---------- Fichas ---------- */
+/* Formato y hover comunes a experiencia, estudios, certificaciones e idiomas */
+.ficha{
+    display: grid;
+    align-items: center;
+    margin: 8px -10px 0; /* la ficha sobresale, pero el contenido sigue alineado con los títulos */
+    padding: 7px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow: inset 2px 0 var(--borde), inset -2px 0 var(--borde);
+    transition: 0.2s;
+
+    &:is(:hover, :has(:focus-visible)){
+        background: rgba(255, 255, 255, 0.075);
+        scale: 1.025;
+    }
+}
+
+/* Las que abren un detalle; la que se está viendo queda marcada */
+.ficha[data-detalle]{ cursor: pointer; }
+.ficha.activa{ background: rgba(255, 255, 255, 0.1); box-shadow: inset 4px 0 var(--borde), inset -2px 0 var(--borde); }
+
+/* Empresas, estudios y certificaciones: logo a la izquierda y texto a la derecha */
+.ficha-logo{
+    grid-template-columns: 38px 1fr;
+    column-gap: 14px;
+
+    a{ grid-row: 1 / span 4; line-height: 0; }
+    p{ grid-column: 2; margin: 0; font-size: 12.5px; }
+    .periodo{ font-size: 11.5px; color: var(--tinta-tenue); }
+
+    img{
+        box-sizing: border-box;
+        width: 38px;
+        height: 38px;
+        padding: 3px;
+        object-fit: contain;
+        background: white;
+        border-radius: 10px;
+    }
+}
+
+/* Idiomas: bandera, nombre y nivel */
+.idioma{
+    grid-template-columns: 38px 1fr auto;
+
+    h2{ font-size: inherit; font-weight: 400; }
+    img{ width: 20px; height: 14px; border-radius: 3px; }
+}

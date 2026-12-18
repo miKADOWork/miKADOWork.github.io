@@ -1,0 +1,152 @@
+/* =============================================================
+   BASE: variables, tema claro/oscuro, elementos HTML y utilidades
+   comunes. El resto de archivos solo usa lo que se define aquí.
+   ============================================================= */
+
+/* ---------- Variables ---------- */
+:root{
+    /* Texto sobre fondos oscuros (cabecera, barra lateral, detalle, pie) */
+    --tinta: #e8eef8;
+    --tinta-suave: #b8c3d6;
+    --tinta-tenue: #8693aa;
+    --azul: #5eb0ff;
+
+    /* Cabecera; también recorta el interior de los iconos (.hueco) */
+    --cabecera: rgb(19, 26, 34);
+
+    /* Paneles de cristal de "Cosas sobre mí" */
+    --cristal-barra: rgba(16, 25, 45, 0.72);
+    --cristal-detalle: rgba(44, 58, 86, 0.8); /* algo más claro, para distinguirlo de la barra */
+    --sombra-panel: 0 16px 48px rgba(0, 0, 0, 0.3);
+    --radio-panel: 18px;
+    --hueco-panel: 10px; /* separación de los paneles con el borde de la ventana */
+    --ancho-barra: min(330px, 100% - 2 * var(--hueco-panel));
+
+    /* Medidas y movimiento */
+    --margen: max(16px, 1.5vi);
+    --curva: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* ---------- Tema claro / oscuro (zona de proyectos) ---------- */
+/* El tema se guarda en <html data-tema="...">: lo pone el script del <head> y lo cambia src/ts/tema.ts */
+:root{
+    --fondo-1: #ced6e0;
+    --fondo-2: #abb8c8;
+    --titulo: #151d29;
+    --texto: #273142;
+    --cristal: rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.12);
+    --filo: rgba(255, 255, 255, 0.5);
+    --boton: #1a2433;
+    --boton-texto: white;
+    --logo: #43516a;
+    --recorte: #d5dde7; /* detalle interior de los logos */
+}
+
+:root[data-tema="oscuro"]{
+    --fondo-1: #1d2838;
+    --fondo-2: #0f1724;
+    --titulo: #e8eef8;
+    --texto: #b8c3d6;
+    --cristal: rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03);
+    --filo: rgba(255, 255, 255, 0.13);
+    --boton: #dfe6f0;
+    --boton-texto: #151d29;
+    --logo: #9fb0c8;
+    --recorte: #1f2a3b;
+}
+
+/* ---------- Elementos HTML ---------- */
+/* La página llena la pantalla: cabecera arriba, pie abajo y los proyectos en todo lo que queda */
+body{
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+    margin: 0;
+    min-width: fit-content;
+    color: white;
+    font: 400 1vi 'Open Sans', sans-serif;
+}
+
+h1, h2, h3, p{ margin: 0; font-weight: 600; white-space: nowrap; }
+p{ font-size: max(11px, 0.75vi); font-weight: 400; }
+a{ color: inherit; text-decoration: none; }
+button{ padding: 0; border: none; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* ---------- Iconos ---------- */
+/* Iconos de un solo color: el detalle va recortado en el color del fondo (--cabecera) */
+.icono{
+    flex: none;
+    aspect-ratio: 1;
+    width: max(15px, 1.2vi);
+    fill: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: color 0.2s;
+}
+
+.linea{ fill: none; stroke: currentColor; }
+.hueco{ fill: none; stroke: var(--cabecera); }
+.hueco-relleno{ fill: var(--cabecera); }
+
+/* ---------- Utilidades ---------- */
+/* Cristal oscuro: menú "Redes" y barra lateral */
+.cristal{
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: var(--tinta-suave);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+}
+
+/* Zona con desplazamiento y bordes de cristal: arriba y abajo, el texto se difumina poco a poco en vez de cortarse.
+   Cada bloque indica su relleno (--relleno-y, --relleno-x) y el tono de su fondo (--tono). */
+.desplazable{
+    overflow-y: auto;
+
+    &::before, &::after{
+        --franja: calc(var(--relleno-y) + 10px);
+        content: "";
+        position: sticky;
+        z-index: 2;
+        display: block;
+        height: var(--franja);
+        margin-inline: calc(-1 * var(--relleno-x));
+        pointer-events: none;
+        border-radius: inherit; /* sigue las esquinas redondeadas del bloque */
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+    }
+
+    &::before{
+        top: calc(-1 * var(--relleno-y));
+        margin-block: calc(-1 * var(--relleno-y)) calc(var(--relleno-y) - var(--franja));
+        background: linear-gradient(var(--tono), transparent);
+        -webkit-mask-image: linear-gradient(black 35%, transparent);
+        mask-image: linear-gradient(black 35%, transparent);
+    }
+
+    &::after{
+        bottom: calc(-1 * var(--relleno-y));
+        margin-block: calc(var(--relleno-y) - var(--franja)) calc(-1 * var(--relleno-y));
+        background: linear-gradient(transparent, var(--tono));
+        -webkit-mask-image: linear-gradient(transparent, black 65%);
+        mask-image: linear-gradient(transparent, black 65%);
+    }
+}
+
+/* ---------- Animaciones ---------- */
+/* Aparición suave; cada elemento puede indicar desde dónde llega con --desde */
+@keyframes entrar{
+    from{ opacity: 0; transform: var(--desde, none); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *, ::before, ::after{ animation: none !important; transition: none !important; }
+}
+
+/* ---------- Barras de desplazamiento ---------- */
+::-webkit-scrollbar{ width: 10px; height: 10px; }
+::-webkit-scrollbar-button{ display: none; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: rgba(134, 147, 170, 0.35) content-box; border: 3px solid transparent; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover{ background-color: rgba(134, 147, 170, 0.7); }

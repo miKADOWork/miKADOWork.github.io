@@ -1,0 +1,19 @@
+/* =============================================================
+   PIE DE PÁGINA: última actualización, nombre y correo
+   ============================================================= */
+
+footer{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 28px;
+    padding: 7px var(--margen);
+    background: linear-gradient(90deg, #0a101b, #111b2e, #0a101b);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--tinta-tenue);
+
+    p{ display: flex; align-items: center; gap: 6px; font-size: 11px; }
+    a:is(:hover, :focus-visible){ color: var(--tinta); }
+    .icono{ width: 13px; stroke-width: 1.6; }
+}

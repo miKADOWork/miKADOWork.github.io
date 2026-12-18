@@ -5,7 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <title>Fernando Alaejos | CV</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- Estilos por partes; base.css primero, porque los demás usan sus variables -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/cabecera.css">
+    <link rel="stylesheet" href="css/barra-lateral.css">
+    <link rel="stylesheet" href="css/detalle.css">
+    <link rel="stylesheet" href="css/proyectos.css">
+    <link rel="stylesheet" href="css/pie.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Outfit:wght@600&display=swap" rel="stylesheet">
@@ -27,7 +33,7 @@
     <header>
         <section class="container-barra-lateral">
             <!-- Panel que se abre con el botón "Cosas sobre mí" -->
-            <div class="barra-lateral">
+            <div class="barra-lateral cristal desplazable">
                 <div class="contenedor-imagen-user">
                     <img src="./Imagenes/fotos-cv/foto-carnet.jpg" alt="Sí, soy yo con cara de sueño">
                     <h2>Hola,<br>soy Fernando.</h2>
@@ -35,7 +41,7 @@
 
                 <p>Encantado de mostrarte este proyecto y espero que te guste. Un saludo para ti =)</p>
 
-                <div class="contenedor-con-cabecera sobre-mi" style="--borde: #9aa6bbbf">
+                <div class="contenedor-con-cabecera sobre-mi" style="--color-seccion: #9aa6bb">
                     <h3>Sobre mí</h3>
 
                     <p>Soy un graduado en Matemáticas (por la UAB) y desarrollador Full-Stack. También soy programador en Python y Java, entre otros lenguajes.</p>
@@ -43,97 +49,23 @@
                     <p>Actualmente estoy estudiando un Máster en la UOC en Ciencia de Datos. Estoy encantado de poder mostrarte este proyecto y de paso poder mostrarte mi CV.</p>
                 </div>
 
-                <div class="contenedor-con-cabecera" style="--borde: #5eb0ffbf">
+                <div class="contenedor-con-cabecera" data-seccion="experiencia" style="--color-seccion: #5eb0ff">
                     <h3>Experiencia</h3>
-
-                    <section class="ficha trabajo" data-detalle="holistic" title="Ver detalle">
-                        <a href="https://holisticds.com/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/holistic.png" alt="Holistic Data Solutions">
-                        </a>
-                        <h2>Holistic Data Solutions</h2>
-                        <p>Consultor BI</p>
-                        <p class="periodo">ene. 2024 – dic. 2026 · 3 años</p>
-                    </section>
-
-                    <section class="ficha trabajo" data-detalle="gli" title="Ver detalle">
-                        <a href="https://gaminglabs.com/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="Gaming Laboratories International">
-                        </a>
-                        <h2>GLI</h2>
-                        <p>Test Engineer</p>
-                        <p class="periodo">feb. 2023 – sept. 2023 · 8 meses</p>
-                    </section>
-
-                    <section class="ficha trabajo" data-detalle="etra" title="Ver detalle">
-                        <a href="http://www.grupoetra.com/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/randstad.png" alt="Randstad">
-                        </a>
-                        <h2>Etra Bonal</h2>
-                        <p>Auxiliar Administrativo</p>
-                        <p class="periodo">dic. 2022 – ene. 2023 · 2 meses</p>
-                    </section>
                 </div>
 
-                <div class="contenedor-con-cabecera" style="--borde: #b59bffbf">
-                    <h3>Estudios Reglados</h3>
-
-                    <section class="ficha trabajo" data-detalle="uab" title="Ver detalle">
-                        <a href="http://www.uab.cat/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/uab.jpg" alt="UAB">
-                        </a>
-                        <h2>UAB</h2>
-                        <p>Grado en Matemáticas</p>
-                        <p>Finalizado</p>
-                    </section>
-
-                    <section class="ficha trabajo" data-detalle="uoc" title="Ver detalle">
-                        <a href="https://uoc.edu/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/uoc.jpg" alt="UOC">
-                        </a>
-                        <h2>UOC</h2>
-                        <p>Máster en Ciencia de Datos</p>
-                        <p>Cursando actualmente</p>
-                    </section>
+                <div class="contenedor-con-cabecera" data-seccion="estudios" style="--color-seccion: #b59bff">
+                    <h3>Estudios reglados</h3>
                 </div>
 
-                <div class="contenedor-con-cabecera" style="--borde: #3dd2c4bf">
+                <div class="contenedor-con-cabecera" data-seccion="otra-formacion" style="--color-seccion: #3dd2c4">
                     <h3>Otra formación</h3>
-
-                    <section class="ficha trabajo" data-detalle="esplai" title="Ver detalle">
-                        <a href="https://fundacionesplai.org/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/esplai.png" alt="Fundación Esplai">
-                        </a>
-                        <h2>Fundación Esplai</h2>
-                        <p>Bootcamp de Programación Full-Stack</p>
-                        <p class="periodo">oct. 2023 – dic. 2023</p>
-                    </section>
                 </div>
 
-                <div class="contenedor-con-cabecera" style="--borde: #f2c46ebf">
+                <div class="contenedor-con-cabecera" data-seccion="certificaciones" style="--color-seccion: #f2c46e">
                     <h3>Certificaciones</h3>
-
-                    <section class="ficha trabajo" data-detalle="board" title="Ver detalle">
-                        <a href="https://www.board.com/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/board.png" alt="Board">
-                        </a>
-                        <h2>Board</h2>
-                        <p>Board Developer</p>
-                        <p>Level 200: Building a Planning Solution</p>
-                        <p class="periodo">jul. 2024</p>
-                    </section>
-
-                    <section class="ficha trabajo" data-detalle="microsoft" title="Ver detalle">
-                        <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">
-                            <img src="./Imagenes/logos-empresas/microsoft.png" alt="Microsoft">
-                        </a>
-                        <h2>Microsoft</h2>
-                        <p>Azure Data Fundamentals</p>
-                        <p>Security, Compliance, and Identity Fundamentals</p>
-                        <p class="periodo">sept. 2023</p>
-                    </section>
                 </div>
 
-                <div class="contenedor-con-cabecera" style="--borde: #62d68dbf">
+                <div class="contenedor-con-cabecera" style="--color-seccion: #62d68d">
                     <h3>Idiomas</h3>
 
                     <section class="ficha idioma">
@@ -158,258 +90,10 @@
 
             <div class="zona-cierre-barra-lateral"></div>
 
-            <!-- Detalle de cada experiencia, estudio o certificación: se abre a la derecha de la barra al pulsar su ficha -->
-            <dialog class="experiencias" aria-label="Detalle">
+            <!-- Detalle de cada experiencia, estudio o certificación: se abre a la derecha de la barra al pulsar su ficha.
+                 Las fichas y sus detalles los crea src/ts/trayectoria.ts con los datos de src/ts/datos/trayectoria.ts -->
+            <dialog class="panel-detalle" aria-label="Detalle">
                 <button class="cerrar" aria-label="Cerrar el detalle" title="Cerrar">✕</button>
-                <article class="detalle" data-detalle="holistic" style="--seccion: #5eb0ff" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/holistic.png" alt="">
-                        <h3>Consultor BI <span>· Holistic Data Solutions</span></h3>
-                        <span class="etiqueta-seccion">Experiencia</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">holisticds.com</span>
-                            <a href="https://holisticds.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla">
-                            <iframe data-src="https://holisticds.com/" title="Web de Holistic Data Solutions" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Jornada</dt><dd>Completa</dd></div>
-                            <div><dt>Lugar</dt><dd>Barcelona · Híbrido</dd></div>
-                            <div><dt>Periodo</dt><dd>ene. 2024 – dic. 2026 · 3 años</dd></div>
-                        </dl>
-                        <h4>Aptitudes</h4>
-                        <ul class="aptitudes"><li>SQL</li><li>Inteligencia empresarial</li><li>Consultoría para pequeñas empresas</li><li>Consultoría</li><li>Programación</li></ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="gli" style="--seccion: #5eb0ff" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/GLI-logo.png" alt="">
-                        <h3>Test Engineer <span>· GLI</span></h3>
-                        <span class="etiqueta-seccion">Experiencia</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">gaminglabs.com</span>
-                            <a href="https://gaminglabs.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla">
-                            <iframe data-src="https://gaminglabs.com/" title="Web de GLI" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Jornada</dt><dd>Completa</dd></div>
-                            <div><dt>Lugar</dt><dd>Barcelona · Híbrido</dd></div>
-                            <div><dt>Periodo</dt><dd>feb. 2023 – sept. 2023 · 8 meses</dd></div>
-                        </dl>
-                        <h4>Tareas</h4>
-                        <ul class="tareas">
-                            <li>Testeo funcional de hardware y software de juegos de azar en varios proyectos.</li>
-                            <li>Informes para los reguladores con Microsoft Office 365, con macros en Excel.</li>
-                            <li>Gestión de las incidencias con el cliente en Jira y de las propias con tickets de ServiceNow.</li>
-                            <li>Pruebas a las máquinas físicas con software propio, sobre todo en Python.</li>
-                            <li>Organización de los proyectos en Trello, con proactividad y cumpliendo los plazos.</li>
-                        </ul>
-                        <h4>Aptitudes</h4>
-                        <ul class="aptitudes"><li>Pruebas</li><li>Estadística</li><li>Matemáticas</li></ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="etra" style="--seccion: #5eb0ff" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/randstad.png" alt="">
-                        <h3>Auxiliar Administrativo <span>· Etra Bonal</span></h3>
-                        <span class="etiqueta-seccion">Experiencia</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">grupoetra.com</span>
-                            <a href="https://www.grupoetra.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla">
-                            <iframe data-src="https://www.grupoetra.com/" title="Web de Etra Bonal" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Jornada</dt><dd>Parcial</dd></div>
-                            <div><dt>Lugar</dt><dd>Barcelona</dd></div>
-                            <div><dt>Periodo</dt><dd>dic. 2022 – ene. 2023 · 2 meses</dd></div>
-                        </dl>
-                        <h4>Aptitudes</h4>
-                        <ul class="aptitudes"><li>Estadística</li></ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="uab" style="--seccion: #b59bff" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/uab.jpg" alt="">
-                        <h3>Grado en Matemáticas <span>· UAB</span></h3>
-                        <span class="etiqueta-seccion">Estudios reglados</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">uab.cat</span>
-                            <a href="https://www.uab.cat/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla">
-                            <iframe data-src="https://www.uab.cat/" title="Web de UAB" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Estado</dt><dd>Finalizado</dd></div>
-                            <div><dt>Periodo</dt><dd>sept. 2014 – sept. 2022</dd></div>
-                            <div><dt>Mención</dt><dd>Matemática Fundamental</dd></div>
-                        </dl>
-                        <h4>Formación destacada</h4>
-                        <ul class="tareas">
-                            <li>Análisis de datos con R: forecasting y modelos de predicción.</li>
-                            <li>Uso de Python para gestionar datos.</li>
-                            <li>Pensamiento abstracto y razonamiento lógico.</li>
-                            <li>Mención en Matemática Fundamental, con Análisis y Teoría de Grupos, como se ve en el TFG.</li>
-                            <li>Trabajo en grupo y gestión de muchas asignaturas a la vez.</li>
-                        </ul>
-                        <h4>Aptitudes</h4>
-                        <ul class="aptitudes"><li>Resolución de problemas</li><li>Formación</li><li>Comunicación</li></ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="uoc" style="--seccion: #b59bff" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/uoc.jpg" alt="">
-                        <h3>Máster en Ciencia de Datos <span>· UOC</span></h3>
-                        <span class="etiqueta-seccion">Estudios reglados</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">uoc.edu</span>
-                            <a href="https://www.uoc.edu/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla sin-web">
-                            <img src="./Imagenes/logos-empresas/uoc.jpg" alt="">
-                            <p>Esta web no permite mostrarse dentro de otra página.</p>
-                            <a href="https://www.uoc.edu/" target="_blank" rel="noopener">Abrir uoc.edu ↗</a>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Estado</dt><dd>Cursando actualmente</dd></div>
-                            <div><dt>Inicio</dt><dd>feb. 2023</dd></div>
-                            <div><dt>Modalidad</dt><dd>A distancia</dd></div>
-                        </dl>
-                        <h4>Contenidos</h4>
-                        <ul class="tareas">
-                            <li>Creación y gestión de bases de datos, y su normalización.</li>
-                            <li>Uso de MS SQL Manager.</li>
-                            <li>ETL con Pentaho Data Integration (Spoon) para automatizar procesos y tratar archivos.</li>
-                            <li>Redes de comunicación.</li>
-                            <li>Python para la ciencia de datos.</li>
-                        </ul>
-                        <h4>Aptitudes</h4>
-                        <ul class="aptitudes"><li>ETL</li><li>Bases de datos</li><li>R</li><li>Python</li><li>Programación</li></ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="esplai" style="--seccion: #3dd2c4" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/esplai.png" alt="">
-                        <h3>Bootcamp de Programación Full-Stack <span>· Fundación Esplai</span></h3>
-                        <span class="etiqueta-seccion">Otra formación</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">fundacionesplai.org</span>
-                            <a href="https://fundacionesplai.org/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla">
-                            <iframe data-src="https://fundacionesplai.org/" title="Web de Fundación Esplai" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Periodo</dt><dd>oct. 2023 – dic. 2023</dd></div>
-                            <div><dt>Dedicación</dt><dd>5 horas al día, de lunes a viernes</dd></div>
-                        </dl>
-                        <h4>Contenidos</h4>
-                        <ul class="tareas">
-                            <li>Programación orientada a objetos con Java, para el back-end.</li>
-                            <li>CSS, Sass y Bootstrap para maquetar páginas.</li>
-                            <li>JavaScript y TypeScript para las funcionalidades.</li>
-                            <li>React.</li>
-                            <li>Metodologías ágiles, compañerismo, cuestiones de género y ecologismo.</li>
-                        </ul>
-                        <h4>Aptitudes</h4>
-                        <ul class="aptitudes"><li>Java</li><li>JavaScript</li><li>CSS</li><li>HTML</li></ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="board" style="--seccion: #f2c46e" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/board.png" alt="">
-                        <h3>Board Developer <span>· Board</span></h3>
-                        <span class="etiqueta-seccion">Certificaciones</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">board.com</span>
-                            <a href="https://www.board.com/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla sin-web">
-                            <img src="./Imagenes/logos-empresas/board.png" alt="">
-                            <p>Esta web no permite mostrarse dentro de otra página.</p>
-                            <a href="https://www.board.com/" target="_blank" rel="noopener">Abrir board.com ↗</a>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Fecha</dt><dd>jul. 2024</dd></div>
-                            <div><dt>Certificados</dt><dd>2</dd></div>
-                        </dl>
-                        <h4>Certificados</h4>
-                        <ul class="tareas">
-                            <li>Board Developer Certification Exam.</li>
-                            <li>Level 200: Building a Planning Solution in Board.</li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="detalle" data-detalle="microsoft" style="--seccion: #f2c46e" hidden>
-                    <header class="titulo-experiencia">
-                        <img src="./Imagenes/logos-empresas/microsoft.png" alt="">
-                        <h3>Microsoft Certified <span>· Microsoft</span></h3>
-                        <span class="etiqueta-seccion">Certificaciones</span>
-                    </header>
-                    <div class="marco">
-                        <div class="barra-navegador">
-                            <span class="puntos" aria-hidden="true"></span>
-                            <span class="url">learn.microsoft.com</span>
-                            <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">Abrir web ↗</a>
-                        </div>
-                        <div class="pantalla sin-web">
-                            <img src="./Imagenes/logos-empresas/microsoft.png" alt="">
-                            <p>Esta web no permite mostrarse dentro de otra página.</p>
-                            <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">Abrir learn.microsoft.com ↗</a>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <dl>
-                            <div><dt>Fecha</dt><dd>sept. 2023</dd></div>
-                            <div><dt>Certificados</dt><dd>2</dd></div>
-                        </dl>
-                        <h4>Certificados</h4>
-                        <ul class="tareas">
-                            <li>Microsoft Certified: Azure Data Fundamentals.</li>
-                            <li>Microsoft Certified: Security, Compliance, and Identity Fundamentals.</li>
-                        </ul>
-                    </div>
-                </article>
             </dialog>
         </section>
 
@@ -433,7 +117,7 @@
                 </article>
                 <div class="contenedor-links">
                     <button class="boton-desplegable">Redes</button>
-                    <div class="desplegable">
+                    <div class="desplegable cristal">
                         <a href="https://www.linkedin.com/in/fernandoalaejos/" target="_blank" rel="noopener">
                             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                             LinkedIn
@@ -667,6 +351,6 @@
             <a href="mailto:alaejos.2@protonmail.com">alaejos.2@protonmail.com</a>
         </p>
     </footer>
-    <script src="./src/js/main.js"></script>
+    <script type="module" src="./src/js/main.js"></script>
 </body>
 </html>
