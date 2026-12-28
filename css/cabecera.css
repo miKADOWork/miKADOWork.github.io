@@ -121,10 +121,11 @@ header{ position: relative; z-index: 150; } /* por encima de los tableros */
 }
 
 @media (width <= 430px){
+    .nav-secundaria .container{ padding-inline: 6px; }
     .opcion-ubicacion{ display: none; }
 }
 
 @media (width <= 350px){
-    .nav-secundaria .container{ padding: 8px 4px; }
+    .nav-secundaria .container{ padding: 8px 3px; }
     .icono{ width: 18px; }
 }

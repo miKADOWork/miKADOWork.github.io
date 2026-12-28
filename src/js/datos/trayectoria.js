@@ -15,7 +15,17 @@ export const TRAYECTORIA = [
         detalle: {
             titulo: "Consultor BI",
             datos: [["Jornada", "Completa"], ["Lugar", "Barcelona · Híbrido"], ["Periodo", "ene. 2024 – dic. 2026 · 3 años"]],
-            aptitudes: ["SQL", "Inteligencia empresarial", "Consultoría para pequeñas empresas", "Consultoría", "Programación"],
+            lista: {
+                titulo: "Tareas",
+                elementos: [
+                    "Proyectos de presupuestación (budgeting) y flujos de aprobación de presupuestos con Board.",
+                    "Elaboración de informes y reporting.",
+                    "Automatización de procesos de trabajo con n8n y monday.com.",
+                    "Consulta y tratamiento de datos con SQL (DBeaver).",
+                    "Análisis y resolución de incidencias.",
+                ],
+            },
+            aptitudes: ["SQL", "n8n", "Board", "monday.com", "DBeaver", "Reporting", "Presupuestación"],
         },
     },
     {
@@ -33,14 +43,13 @@ export const TRAYECTORIA = [
             lista: {
                 titulo: "Tareas",
                 elementos: [
-                    "Testeo funcional de hardware y software de juegos de azar en varios proyectos.",
-                    "Informes para los reguladores con Microsoft Office 365, con macros en Excel.",
-                    "Gestión de las incidencias con el cliente en Jira y de las propias con tickets de ServiceNow.",
-                    "Pruebas a las máquinas físicas con software propio, sobre todo en Python.",
-                    "Organización de los proyectos en Trello, con proactividad y cumpliendo los plazos.",
+                    "Verificación funcional y legal de máquinas y sistemas de apuestas (hardware y software).",
+                    "Pruebas en máquinas físicas con software propio, principalmente en Python.",
+                    "Informes para organismos reguladores con Microsoft Office 365 y macros de Excel.",
+                    "Gestión de incidencias con clientes en Jira e internas en ServiceNow.",
                 ],
             },
-            aptitudes: ["Pruebas", "Estadística", "Matemáticas"],
+            aptitudes: ["Python", "Pruebas", "Excel y macros", "Jira", "ServiceNow"],
         },
     },
     {
@@ -55,7 +64,11 @@ export const TRAYECTORIA = [
         detalle: {
             titulo: "Auxiliar Administrativo",
             datos: [["Jornada", "Parcial"], ["Lugar", "Barcelona"], ["Periodo", "dic. 2022 – ene. 2023 · 2 meses"]],
-            aptitudes: ["Estadística"],
+            lista: {
+                titulo: "Tareas",
+                elementos: ["Gestión administrativa y validación de datos en Excel (sustitución)."],
+            },
+            aptitudes: ["Excel"],
         },
     },
     // ---------- Estudios reglados ----------
@@ -95,7 +108,7 @@ export const TRAYECTORIA = [
         ficha: { lineas: ["Máster en Ciencia de Datos", "Cursando actualmente"] },
         detalle: {
             titulo: "Máster en Ciencia de Datos",
-            datos: [["Estado", "Cursando actualmente"], ["Inicio", "feb. 2023"], ["Modalidad", "A distancia"]],
+            datos: [["Estado", "Cursando actualmente"], ["Periodo", "feb. 2023 – actualidad"], ["Modalidad", "A distancia"]],
             lista: {
                 titulo: "Contenidos",
                 elementos: [
@@ -106,7 +119,7 @@ export const TRAYECTORIA = [
                     "Python para la ciencia de datos.",
                 ],
             },
-            aptitudes: ["ETL", "Bases de datos", "R", "Python", "Programación"],
+            aptitudes: ["Python", "SQL", "Bases de datos", "ETL", "R"],
         },
     },
     // ---------- Otra formación ----------

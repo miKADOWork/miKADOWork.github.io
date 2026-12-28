@@ -1,19 +1,9 @@
 // Fichas de la barra lateral y panel de detalle de cada una.
 // El contenido está en ./datos/trayectoria.ts; aquí solo se dibuja y se maneja.
 import { TRAYECTORIA } from "./datos/trayectoria.js";
+import { dominio, enlaceExterno, texto } from "./html.js";
 const CARPETA_LOGOS = "./Imagenes/logos-empresas/";
 const ANCHO_WEB = 1280; // ancho mínimo al que se dibuja la web; si el marco es más estrecho, se reduce para que quepa entera
-/** Escapa un texto para meterlo en HTML */
-function texto(valor) {
-    return valor.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-}
-/** Dominio que se enseña en la barra del navegador: "https://www.uab.cat/" → "uab.cat" */
-function dominio(web) {
-    return new URL(web).hostname.replace(/^www\./, "");
-}
-function enlaceExterno(web, contenido) {
-    return `<a href="${texto(web)}" target="_blank" rel="noopener">${contenido}</a>`;
-}
 // ---------- Plantillas ----------
 function htmlFicha(entrada) {
     const lineas = entrada.ficha.lineas.map((linea) => `<p>${texto(linea)}</p>`).join("");

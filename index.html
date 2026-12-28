@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/cabecera.css">
     <link rel="stylesheet" href="css/barra-lateral.css">
     <link rel="stylesheet" href="css/detalle.css">
+    <link rel="stylesheet" href="css/lenguajes.css">
     <link rel="stylesheet" href="css/proyectos.css">
     <link rel="stylesheet" href="css/pie.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,9 +45,9 @@
                 <div class="contenedor-con-cabecera sobre-mi" style="--color-seccion: #9aa6bb">
                     <h3>Sobre mí</h3>
 
-                    <p>Soy un graduado en Matemáticas (por la UAB) y desarrollador Full-Stack. También soy programador en Python y Java, entre otros lenguajes.</p>
+                    <p>Trabajo en Business Intelligence, con tres años de experiencia en reporting, presupuestación y automatización de procesos. Lo que más he usado es SQL, Python y n8n.</p>
 
-                    <p>Actualmente estoy estudiando un Máster en la UOC en Ciencia de Datos. Estoy encantado de poder mostrarte este proyecto y de paso poder mostrarte mi CV.</p>
+                    <p>Soy graduado en Matemáticas, estoy certificado en Board y curso el máster en Ciencia de Datos de la UOC. Esta web complementa mi CV: aquí puedes ver mis proyectos, mis prácticas y con qué los he hecho.</p>
                 </div>
 
                 <div class="contenedor-con-cabecera" data-seccion="experiencia" style="--color-seccion: #5eb0ff">
@@ -140,18 +141,61 @@
                 </div>
             </div>
 
+            <!-- Al pulsar un logo con data-lenguaje se abre su panel (src/ts/lenguajes.ts); "destacado": lo que más he usado -->
             <div class="panel-lenguajes">
+                <article class="lenguaje destacado" style="--color-lenguaje: #62d0a4">
+                    <a class="container" data-lenguaje="sql" title="Dónde lo he usado y con qué herramientas" href="https://learn.microsoft.com/sql/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4.700 0 8.500 1.500 8.500 3.600v12.800c0 2.100-3.800 3.600-8.500 3.600s-8.500-1.500-8.500-3.600V5.600C3.500 3.500 7.300 2 12 2z"/><path class="hueco" d="M3.500 9.200c1.200 1.500 4.500 2.500 8.500 2.500s7.300-1 8.500-2.500M3.500 14.700c1.200 1.500 4.500 2.500 8.500 2.500s7.300-1 8.500-2.500"/></svg>
+                        <p>SQL</p>
+                    </a>
+                </article>
+
+                <article class="lenguaje destacado" style="--color-lenguaje: #ffd34d">
+                    <a class="container" data-lenguaje="python" title="Dónde lo he usado y con qué librerías" href="https://www.python.org/" target="_blank" rel="noopener">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-python"/></svg>
+                        <p>Python</p>
+                    </a>
+                </article>
+
+                <article class="lenguaje destacado" style="--color-lenguaje: #f2668b">
+                    <a class="container" data-lenguaje="n8n" title="Dónde lo he usado y con qué herramientas" href="https://n8n.io/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path class="linea" d="M6.500 12h4c3 0 2-5.500 5-5.500h1.500M10.500 12c3 0 2 5.500 5 5.500h1.500"/><circle cx="4.300" cy="12" r="2.800"/><circle cx="19.500" cy="6.500" r="2.800"/><circle cx="19.500" cy="17.500" r="2.800"/></svg>
+                        <p>n8n</p>
+                    </a>
+                </article>
+
+                <article class="lenguaje" style="--color-lenguaje: #75aadb">
+                    <a class="container" data-lenguaje="r" title="Dónde lo he usado y con qué librerías" href="https://www.r-project.org/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.8 3.2C6.2 3.2 1.7 6.5 1.7 10.6s4.5 7.4 10.1 7.4 10.1-3.3 10.1-7.4-4.5-7.4-10.1-7.4zm1.2 2.7c4 0 6.9 1.8 6.9 4.4s-2.9 4.6-6.9 4.6-7.2-2-7.2-4.6 3.200-4.400 7.200-4.400z"/><path class="hueco" style="stroke-width:5" d="M10.6 20V8.8h4a2.7 2.7 0 0 1 0 5.4h-4M14 14.2l3.3 5.8"/><path class="linea" style="stroke-width:2.6" d="M10.6 20V8.8h4a2.7 2.7 0 0 1 0 5.4h-4M14 14.2l3.3 5.8"/></svg>
+                        <p>R/RStudio</p>
+                    </a>
+                </article>
+
                 <article class="lenguaje" style="--color-lenguaje: #f0953f">
-                    <a class="container" href="https://dev.java/" target="_blank" rel="noopener">
+                    <a class="container" data-lenguaje="java" title="Dónde lo he usado y con qué librerías" href="https://dev.java/" target="_blank" rel="noopener">
                         <svg class="icono" aria-hidden="true"><use href="#logo-java"/></svg>
                         <p>Java</p>
                     </a>
                 </article>
 
                 <article class="lenguaje" style="--color-lenguaje: #f7df1e">
-                    <a class="container" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener">
+                    <a class="container" data-lenguaje="javascript" title="Dónde lo he usado y con qué librerías" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener">
                         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path class="hueco" d="M10.1 8.2v6.1a2 2 0 0 1-4 0"/><path class="hueco" d="M17.9 9.7c-.5-1-1.3-1.5-2.5-1.5-1.4 0-2.4.7-2.4 1.9 0 2.6 5 1.4 5 4.1 0 1.3-1 2.1-2.6 2.1-1.3 0-2.3-.6-2.8-1.7"/></svg>
                         <p>JavaScript</p>
+                    </a>
+                </article>
+
+                <article class="lenguaje" style="--color-lenguaje: #4f9be8">
+                    <a class="container" data-lenguaje="typescript" title="Dónde lo he usado y con qué librerías" href="https://www.typescriptlang.org/" target="_blank" rel="noopener">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path class="hueco" d="M5.700 8.200h5.400M8.400 8.200v8"/><path class="hueco" d="M17.9 9.7c-.5-1-1.3-1.5-2.5-1.5-1.4 0-2.4.7-2.4 1.9 0 2.6 5 1.4 5 4.1 0 1.3-1 2.1-2.6 2.1-1.3 0-2.3-.6-2.8-1.7"/></svg>
+                        <p>TypeScript</p>
+                    </a>
+                </article>
+
+                <article class="lenguaje" style="--color-lenguaje: #4aa8e8">
+                    <a class="container" data-lenguaje="css" title="Dónde lo he usado y con qué librerías" href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener">
+                        <svg class="icono" aria-hidden="true"><use href="#logo-css"/></svg>
+                        <p>CSS</p>
                     </a>
                 </article>
 
@@ -161,36 +205,14 @@
                         <p>C</p>
                     </a>
                 </article>
-
-                <article class="lenguaje" style="--color-lenguaje: #ffd34d">
-                    <a class="container" href="https://www.python.org/" target="_blank" rel="noopener">
-                        <svg class="icono" aria-hidden="true"><use href="#logo-python"/></svg>
-                        <p>Python</p>
-                    </a>
-                </article>
-
-                <article class="lenguaje" style="--color-lenguaje: #75aadb">
-                    <a class="container" href="https://www.r-project.org/" target="_blank" rel="noopener">
-                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.8 3.2C6.2 3.2 1.7 6.5 1.7 10.6s4.5 7.4 10.1 7.4 10.1-3.3 10.1-7.4-4.5-7.4-10.1-7.4zm1.2 2.7c4 0 6.9 1.8 6.9 4.4s-2.9 4.6-6.9 4.6-7.2-2-7.2-4.6 3.200-4.400 7.200-4.400z"/><path class="hueco" style="stroke-width:5" d="M10.6 20V8.8h4a2.7 2.7 0 0 1 0 5.4h-4M14 14.2l3.3 5.8"/><path class="linea" style="stroke-width:2.6" d="M10.6 20V8.8h4a2.7 2.7 0 0 1 0 5.4h-4M14 14.2l3.3 5.8"/></svg>
-                        <p>R/RStudio</p>
-                    </a>
-                </article>
-
-                <article class="lenguaje" style="--color-lenguaje: #4aa8e8">
-                    <a class="container" href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener">
-                        <svg class="icono" aria-hidden="true"><use href="#logo-css"/></svg>
-                        <p>CSS</p>
-                    </a>
-                </article>
-
-                <article class="lenguaje" style="--color-lenguaje: #4f9be8">
-                    <a class="container" href="https://www.typescriptlang.org/" target="_blank" rel="noopener">
-                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path class="hueco" d="M5.700 8.200h5.400M8.400 8.200v8"/><path class="hueco" d="M17.9 9.7c-.5-1-1.3-1.5-2.5-1.5-1.4 0-2.4.7-2.4 1.9 0 2.6 5 1.4 5 4.1 0 1.3-1 2.1-2.6 2.1-1.3 0-2.3-.6-2.8-1.7"/></svg>
-                        <p>TypeScript</p>
-                    </a>
-                </article>
             </div>
         </nav>
+
+        <!-- Dónde he usado cada lenguaje y con qué librerías: lo rellena src/ts/lenguajes.ts con src/ts/datos/lenguajes.ts -->
+        <dialog class="panel-lenguaje">
+            <button class="cerrar" aria-label="Cerrar" title="Cerrar">✕</button>
+            <div class="interior-lenguaje"></div>
+        </dialog>
     </header>
     <main>
         <section class="tableros" aria-label="Proyectos">
@@ -218,9 +240,9 @@
                             <svg class="icono" aria-hidden="true"><use href="#logo-github"/></svg>
                             Ver repositorio
                         </a>
-                        <time datetime="2026-12-17" title="Fecha del último commit">
+                        <time datetime="2026-12-28" title="Fecha del último commit">
                             <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
-                            17 dic. 2026
+                            28 dic. 2026
                         </time>
                     </div>
                 </article>
@@ -239,9 +261,9 @@
                             <svg class="icono" aria-hidden="true"><use href="#logo-candado"/></svg>
                             Solicitar acceso
                         </a>
-                        <time datetime="2026-12-16" title="Fecha del último commit">
+                        <time datetime="2026-12-27" title="Fecha del último commit">
                             <svg class="icono" aria-hidden="true"><use href="#logo-commit"/></svg>
-                            16 dic. 2026
+                            27 dic. 2026
                         </time>
                     </div>
                 </article>
