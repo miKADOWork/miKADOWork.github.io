@@ -96,6 +96,7 @@ export const LENGUAJES: Lenguaje[] = [
         clave: "git",
         nombre: "Git y GitHub",
         web: "https://git-scm.com/",
+        destacado: true,
         usos: [
             { donde: "personal", titulo: "Mis proyectos", texto: "Control de versiones con Git: historial de cambios, commits y repositorios en GitHub.", repositorio: "https://github.com/miKADOWork?tab=repositories" },
             { donde: "personal", titulo: "Esta web", texto: "Publicada con GitHub Pages: se actualiza sola con cada push.", repositorio: GITHUB + "miKADOWork.github.io" },
