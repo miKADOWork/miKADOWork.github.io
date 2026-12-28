@@ -33,7 +33,7 @@
     font-size: 14px;
     line-height: 1.5;
 
-    &[open]{ display: grid; animation: entrar 0.25s var(--curva); }
+    &[open]{ display: grid; grid-template-rows: minmax(0, 1fr); animation: entrar 0.25s var(--curva); }
 
     h3, h4, p{ white-space: normal; }
     ul{ margin: 0; padding: 0; list-style: none; }
@@ -78,13 +78,11 @@
     --relleno-y: 16px; /* para los bordes de cristal de .desplazable */
     --relleno-x: 28px;
     --tono: rgba(28, 39, 62, 0.55);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: 0 32px;
     padding: var(--relleno-y) var(--relleno-x);
+    outline: none;
+    overscroll-behavior: contain; /* al llegar al final no se desplaza la página de detrás */
 
-    &::before, &::after{ grid-column: 1 / -1; }
-
+    .columnas{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px 32px; }
     .apartado{ margin: 0 0 10px; color: white; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 }
 
@@ -145,7 +143,7 @@
 /* ---------- Pantallas pequeñas ---------- */
 @media (width <= 760px){
     .titulo-lenguaje{ padding-left: 18px; }
-    .contenido-lenguaje{ --relleno-x: 18px; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-    .contenido-lenguaje section + section{ margin-top: 24px; }
+    .contenido-lenguaje{ --relleno-x: 18px; }
+    .contenido-lenguaje .columnas{ grid-template-columns: minmax(0, 1fr); }
     .librerias{ grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
 }

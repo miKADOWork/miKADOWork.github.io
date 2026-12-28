@@ -146,13 +146,11 @@ export const TRAYECTORIA: Entrada[] = [
                 titulo: "Contenidos",
                 elementos: [
                     "Creación y gestión de bases de datos, y su normalización.",
-                    "Uso de MS SQL Manager.",
-                    "ETL con Pentaho Data Integration (Spoon) para automatizar procesos y tratar archivos.",
                     "Redes de comunicación.",
                     "Python para la ciencia de datos.",
                 ],
             },
-            aptitudes: ["Python", "SQL", "Bases de datos", "ETL", "R"],
+            aptitudes: ["Python", "SQL", "Bases de datos", "R"],
         },
     },
 
