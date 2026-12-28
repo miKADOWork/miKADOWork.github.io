@@ -95,6 +95,7 @@
     li{ padding-left: 14px; border-left: 3px solid color-mix(in srgb, var(--color-lenguaje) 60%, transparent); }
     h4{ margin: 5px 0 1px; color: var(--tinta); font-size: 14.5px; }
     p{ font-size: 13.5px; }
+    .privado{ color: var(--tinta-tenue); font-size: 13px; }
     a{ color: var(--azul); font-size: 13px; }
     a:is(:hover, :focus-visible){ text-decoration: underline; }
 }

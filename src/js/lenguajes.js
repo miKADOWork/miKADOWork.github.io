@@ -10,6 +10,7 @@ function htmlLenguaje(lenguaje, icono) {
             <h4>${texto(uso.titulo)}</h4>
             <p>${texto(uso.texto)}</p>
             ${uso.repositorio ? enlaceExterno(uso.repositorio, "Ver repositorio ↗") : ""}
+            ${uso.cuentaPrivada ? `<p class="privado">Repositorio privado de ${enlaceExterno(`https://github.com/${uso.cuentaPrivada}`, `${uso.cuentaPrivada} ↗`)}</p>` : ""}
         </li>`).join("");
     const librerias = lenguaje.librerias.map((libreria) => `
         <li>${enlaceExterno(libreria.web, `

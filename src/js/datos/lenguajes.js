@@ -9,6 +9,7 @@ export const CONTEXTOS = {
     personal: "Proyecto personal",
 };
 const GITHUB = "https://github.com/miKADOWork/";
+const CUENTA_UOC = "Fernando1996UOC"; // mi otra cuenta de GitHub, para las prácticas del máster
 export const LENGUAJES = [
     {
         clave: "sql",
@@ -37,7 +38,8 @@ export const LENGUAJES = [
         usos: [
             { donde: "trabajo", titulo: "GLI", texto: "Pruebas en máquinas físicas con software propio, principalmente en Python." },
             { donde: "uoc", titulo: "Programación para la ciencia de datos", texto: "Limpieza, análisis y visualización de datos.", repositorio: GITHUB + "UOC-ProgramacioCienciaDades" },
-            { donde: "uoc", titulo: "Tipología y ciclo de vida de los datos", texto: "Web scraping de LaLiga con Selenium y metadatos de Wikimedia con su API, en pareja." },
+            { donde: "uoc", titulo: "Tipología de los datos: LaLiga", texto: "Web scraping con Selenium y varios navegadores en paralelo, en pareja.", cuentaPrivada: CUENTA_UOC },
+            { donde: "uoc", titulo: "Tipología de los datos: Wikimedia", texto: "Comparación de metadatos de imágenes con una API, Requests y Pillow, en pareja.", cuentaPrivada: CUENTA_UOC },
             { donde: "uoc", titulo: "Aprendizaje automático", texto: "Modelos de clasificación supervisada." },
             { donde: "uni", titulo: "Grado en Matemáticas", texto: "Gestión de datos." },
             { donde: "personal", titulo: "C-lingo", texto: "Servidor y API REST de un gestor de proyectos y tareas." },
@@ -90,7 +92,7 @@ export const LENGUAJES = [
         nombre: "JavaScript",
         web: "https://developer.mozilla.org/es/docs/Web/JavaScript",
         usos: [
-            { donde: "uoc", titulo: "Visualización de datos", texto: "Gráficos interactivos sobre la brecha salarial en España.", repositorio: "https://github.com/Fernando1996UOC/PR2-Visualitzacio-Dades-UOC" },
+            { donde: "uoc", titulo: "Visualización de datos", texto: "Gráficos interactivos sobre la brecha salarial en España.", repositorio: `https://github.com/${CUENTA_UOC}/PR2-Visualitzacio-Dades-UOC` },
             { donde: "bootcamp", titulo: "Fundación Esplai", texto: "Funcionalidades del front-end." },
             { donde: "personal", titulo: "C-lingo", texto: "Interfaz del gestor de proyectos y tareas, sin frameworks." },
         ],
