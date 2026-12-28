@@ -108,7 +108,7 @@ export const TRAYECTORIA = [
         ficha: { lineas: ["Máster en Ciencia de Datos", "Cursando actualmente"] },
         detalle: {
             titulo: "Máster en Ciencia de Datos",
-            datos: [["Estado", "Cursando actualmente"], ["Periodo", "feb. 2024 – actualidad"], ["Modalidad", "A distancia"]],
+            datos: [["Estado", "Cursando actualmente"], ["Periodo", "feb. 2024 – sept. 2027 (final estimada)"], ["Modalidad", "A distancia"]],
             lista: {
                 titulo: "Contenidos",
                 elementos: [
